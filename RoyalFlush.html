@@ -1,0 +1,3784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HELENA’S ROYAL FLUSH — The Classic Card Experience</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cinzel', 'Georgia', 'Times New Roman', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          colors: {
+            obsidian: {
+              950: '#060807',
+              900: '#0b0f0d',
+              850: '#101613',
+              800: '#161f1b',
+              700: '#212e28'
+            },
+            gold: {
+              200: '#fbf0c9',
+              300: '#f6df94',
+              400: '#e5c158',
+              500: '#d4af37',
+              600: '#b08b22',
+              700: '#856714'
+            },
+            ivory: {
+              100: '#faf8f2',
+              200: '#ede9dc'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --felt-core: #115834;
+      --felt-mid: #0b3f25;
+      --felt-edge: #052012;
+      --anim-mult: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: #060807;
+      color: #faf8f2;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.09) 0%, transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(11, 63, 37, 0.18) 0%, transparent 65%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #423514;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+
+    /* Metallic Gold Gradient Text & Buttons */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fbf0c9 0%, #d4af37 48%, #9e7b1c 82%, #f6df94 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-royal-gold {
+      background: linear-gradient(135deg, #f0d27a 0%, #d4af37 52%, #a6821d 100%);
+      color: #070a09;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .btn-royal-gold:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .btn-royal-gold:active:not(:disabled) {
+      transform: translateY(1px) scale(0.985);
+    }
+    .btn-royal-gold:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      filter: grayscale(0.45);
+    }
+
+    .casino-panel {
+      background: linear-gradient(180deg, rgba(20, 28, 24, 0.95) 0%, rgba(10, 14, 12, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* SPA View Switching */
+    .app-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity calc(0.24s * var(--anim-mult)) ease, transform calc(0.24s * var(--anim-mult)) ease;
+    }
+    .app-view.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Classic Oval Casino Table */
+    .oval-table-rim {
+      background: linear-gradient(180deg, #2d1e12 0%, #170f08 55%, #0c0704 100%);
+      border: 3px solid #9e7b1c;
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.88),
+        0 0 0 1px rgba(246, 223, 148, 0.25),
+        inset 0 2px 10px rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      position: relative;
+    }
+
+    @media (max-width: 640px) {
+      .oval-table-rim {
+        border-radius: 132px;
+      }
+    }
+
+    .oval-table-felt {
+      background: radial-gradient(ellipse at 50% 45%, var(--felt-core) 0%, var(--felt-mid) 60%, var(--felt-edge) 100%);
+      border: 2px solid rgba(212, 175, 55, 0.58);
+      box-shadow:
+        inset 0 0 48px rgba(0, 0, 0, 0.76),
+        inset 0 0 14px rgba(0, 0, 0, 0.55),
+        0 0 0 3px rgba(8, 11, 10, 0.85);
+      border-radius: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .oval-table-felt::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .oval-table-felt::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+      background-size: 6px 6px;
+      pointer-events: none;
+    }
+
+    /* Playing Cards */
+    .playing-card {
+      background: linear-gradient(155deg, #ffffff 0%, #f3efe4 100%);
+      border-radius: 8px;
+      border: 1px solid #cfc9b8;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.52);
+      user-select: none;
+      position: relative;
+      transition: transform calc(0.2s * var(--anim-mult)) cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .playing-card.winner-highlight {
+      box-shadow: 0 0 0 2px #f6df94, 0 0 22px rgba(212, 175, 55, 0.9);
+      transform: translateY(-6px) scale(1.05);
+      z-index: 25;
+    }
+
+    /* Selectable Capsa Cards */
+    .capsa-selectable {
+      cursor: pointer;
+    }
+    .capsa-selectable:hover {
+      transform: translateY(-6px);
+    }
+    .capsa-lifted {
+      transform: translateY(-16px) !important;
+      border-color: #d4af37 !important;
+      box-shadow: 0 0 0 2px #f6df94, 0 12px 24px rgba(212, 175, 55, 0.55) !important;
+      z-index: 30 !important;
+    }
+
+    /* Card Back Styles */
+    .card-back-gold {
+      background-color: #0e1411;
+      border: 1.5px solid #d4af37;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.18) 0px, rgba(212, 175, 55, 0.18) 2px, transparent 2px, transparent 7px),
+        repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.18) 0px, rgba(212, 175, 55, 0.18) 2px, transparent 2px, transparent 7px);
+    }
+    .card-back-emerald {
+      background-color: #092c1b;
+      border: 1.5px solid #e5c158;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.36) 2px, transparent 2.5px),
+        linear-gradient(45deg, rgba(212, 175, 55, 0.14) 25%, transparent 25%, transparent 75%, rgba(212, 175, 55, 0.14) 75%);
+      background-size: 12px 12px;
+    }
+    .card-back-crest {
+      background: radial-gradient(circle at center, #241b0a 0%, #080b0a 100%);
+      border: 1.5px solid #d4af37;
+    }
+
+    /* Animations */
+    @keyframes cardDealPop {
+      0% {
+        opacity: 0;
+        transform: translateY(-22px) scale(0.78) rotate(-7deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+    .anim-deal {
+      animation: cardDealPop calc(0.32s * var(--anim-mult)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardFlipIn {
+      0% {
+        opacity: 0;
+        transform: perspective(600px) rotateY(85deg) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(600px) rotateY(0deg) scale(1);
+      }
+    }
+    .anim-flip {
+      animation: cardFlipIn calc(0.38s * var(--anim-mult)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes bantingSlam {
+      0% {
+        opacity: 0;
+        transform: scale(1.4) translateY(-20px) rotate(-5deg);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(0.95) translateY(2px) rotate(1deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotate(0deg);
+      }
+    }
+    .anim-slam {
+      animation: bantingSlam calc(0.32s * var(--anim-mult)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes chipBounce {
+      0% {
+        opacity: 0;
+        transform: scale(0.6) translateY(6px);
+      }
+      70% {
+        transform: scale(1.08) translateY(-1px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .anim-chip {
+      animation: chipBounce calc(0.26s * var(--anim-mult)) ease-out forwards;
+    }
+
+    @keyframes activeTurnGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.85), 0 0 18px rgba(212, 175, 55, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 0 3px rgba(246, 223, 148, 1), 0 0 28px rgba(212, 175, 55, 0.78);
+      }
+    }
+    .turn-glow {
+      animation: activeTurnGlow 1.6s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen text-ivory-100 selection:bg-gold-500 selection:text-obsidian-950">
+
+  <!-- TOAST NOTIFICATION STACK -->
+  <div id="toast-stack" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-md"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP RESPONSIVE NAVIGATION BAR                                         -->
+  <!-- ===================================================================== -->
+  <nav id="main-navbar" class="sticky top-0 z-40 w-full bg-obsidian-950/92 backdrop-blur-md border-b border-gold-500/25">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo & Title -->
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left group shrink-0">
+        <!-- Custom Inline SVG Logo: Two Tilted Aces + Royal Crown + Gold Ornaments -->
+        <svg class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 drop-shadow-[0_3px_10px_rgba(212,175,55,0.4)] group-hover:scale-105 transition" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="navGoldGrad" x1="10" y1="8" x2="86" y2="88" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FBF0C9"/>
+              <stop offset="50%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#9E7B1C"/>
+            </linearGradient>
+          </defs>
+          <circle cx="48" cy="50" r="42" fill="#0B0F0D" stroke="url(#navGoldGrad)" stroke-width="2.2"/>
+          <circle cx="48" cy="50" r="37" stroke="url(#navGoldGrad)" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.65"/>
+          <!-- Royal Crown -->
+          <path d="M33 23L38 14L48 20L58 14L63 23H33Z" fill="url(#navGoldGrad)"/>
+          <circle cx="38" cy="12" r="1.8" fill="#FBF0C9"/>
+          <circle cx="48" cy="10.5" r="2.2" fill="#FBF0C9"/>
+          <circle cx="58" cy="12" r="1.8" fill="#FBF0C9"/>
+          <!-- Left Tilted Card: Ace of Spades -->
+          <g transform="rotate(-14 39 54)">
+            <rect x="24" y="30" width="26" height="38" rx="4" fill="#FAF8F2" stroke="#D4AF37" stroke-width="1.5"/>
+            <text x="28" y="41" fill="#111827" font-family="Georgia, serif" font-weight="900" font-size="10">A</text>
+            <path d="M37 45C37 45 31 50 31 54C31 56.5 33 58 35 58C36 58 36.7 57.4 37 56.7L36 61H38L37 56.7C37.3 57.4 38 58 39 58C41 58 43 56.5 43 54C43 50 37 45 37 45Z" fill="#111827"/>
+          </g>
+          <!-- Right Tilted Card: Ace of Hearts -->
+          <g transform="rotate(14 57 54)">
+            <rect x="46" y="30" width="26" height="38" rx="4" fill="#FAF8F2" stroke="#D4AF37" stroke-width="1.5"/>
+            <text x="50" y="41" fill="#B91C1C" font-family="Georgia, serif" font-weight="900" font-size="10">A</text>
+            <path d="M59 58C59 58 53 53.5 53 49.5C53 47.5 54.5 46 56.5 46C57.7 46 58.6 46.7 59 47.6C59.4 46.7 60.3 46 61.5 46C63.5 46 65 47.5 65 49.5C65 53.5 59 58 59 58Z" fill="#B91C1C"/>
+          </g>
+        </svg>
+        <div class="leading-tight">
+          <div class="font-serif font-black text-xs sm:text-base tracking-wider gold-gradient-text">HELENA’S ROYAL FLUSH</div>
+          <div class="text-[9px] sm:text-[10px] tracking-[0.22em] text-gold-300/80 uppercase hidden xs:block">The Classic Card Experience</div>
+        </div>
+      </button>
+
+      <!-- Desktop Menu Links -->
+      <div class="hidden lg:flex items-center gap-1.5">
+        <button onclick="navigate('home')" data-nav="home" class="nav-link px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-gold-300 bg-gold-500/15 border border-gold-500/35 transition">Home</button>
+        <button onclick="navigate('modes')" data-nav="modes" class="nav-link px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-gold-300 transition">Game Modes</button>
+        <button onclick="navigate('lobby')" data-nav="lobby" class="nav-link px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-gold-300 transition">Lobby</button>
+        <button onclick="navigate('table')" data-nav="table" id="nav-table-btn" class="hidden nav-link px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-emerald-300 border border-emerald-500/40 bg-emerald-950/70 transition">Game Table</button>
+        <button onclick="navigate('profile')" data-nav="profile" class="nav-link px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-gold-300 transition">Profile</button>
+        <button onclick="navigate('settings')" data-nav="settings" class="nav-link px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-gold-300 transition">Settings</button>
+      </div>
+
+      <!-- Right Status: Chips + Auth -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Online Count Indicator -->
+        <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-obsidian-900 border border-emerald-500/30 text-[11px] text-emerald-300 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="nav-online-count">24 Online</span>
+        </div>
+
+        <!-- Virtual Chips Pill -->
+        <button onclick="navigate('profile')" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-emerald-950/90 border border-gold-500/45 hover:border-gold-300 transition" title="Saldo Chip Virtual">
+          <span class="w-4 h-4 rounded-full bg-gradient-to-br from-gold-200 to-gold-600 text-obsidian-950 font-black text-[9px] inline-flex items-center justify-center">$</span>
+          <span id="nav-chip-balance" class="font-mono font-extrabold text-xs sm:text-sm text-gold-300">1.000</span>
+        </button>
+
+        <!-- Auth Button -->
+        <button id="nav-auth-btn" onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 border border-gold-500/40 text-xs font-bold text-gold-300 transition">
+          Login / Register
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Nav Strip -->
+    <div class="flex lg:hidden items-center justify-around border-t border-gold-500/15 bg-obsidian-900/95 px-1 py-1.5 text-[11px]">
+      <button onclick="navigate('home')" data-nav="home" class="nav-link px-2.5 py-1 rounded-md font-bold text-gold-300">Home</button>
+      <button onclick="navigate('modes')" data-nav="modes" class="nav-link px-2.5 py-1 rounded-md font-bold text-gray-300">Modes</button>
+      <button onclick="navigate('lobby')" data-nav="lobby" class="nav-link px-2.5 py-1 rounded-md font-bold text-gray-300">Lobby</button>
+      <button onclick="navigate('table')" data-nav="table" id="mobile-nav-table-btn" class="hidden nav-link px-2.5 py-1 rounded-md font-bold text-emerald-300">Meja</button>
+      <button onclick="navigate('profile')" data-nav="profile" class="nav-link px-2.5 py-1 rounded-md font-bold text-gray-300">Profile</button>
+      <button onclick="navigate('settings')" data-nav="settings" class="nav-link px-2.5 py-1 rounded-md font-bold text-gray-300">Settings</button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: HOME PAGE                                                     -->
+  <!-- ===================================================================== -->
+  <main id="view-home" class="app-view active flex-col items-center justify-between flex-1 px-4 py-8 sm:py-12 max-w-6xl mx-auto w-full">
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto">
+      <!-- Left Hero Copy -->
+      <div class="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian-850 border border-gold-500/40 text-gold-300 text-[11px] font-bold tracking-[0.25em] uppercase mb-4">
+          <span>FOUR PLAYERS. ONE TABLE.</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl font-black tracking-wide gold-gradient-text leading-tight">
+          HELENA’S ROYAL FLUSH
+        </h1>
+        <p class="font-serif text-sm sm:text-lg tracking-[0.22em] text-ivory-200 uppercase mt-2 mb-4">
+          THE CLASSIC CARD EXPERIENCE
+        </p>
+        <p class="text-sm sm:text-base text-gray-300 max-w-xl leading-relaxed mb-7">
+          Platform meja kartu kasino klasik berkelas dengan dua permainan ikonik: <strong class="text-gold-300">Texas Hold’em Poker</strong> dan <strong class="text-gold-300">Capsa Banting (Big Two)</strong>. Nikmati mode Online Multiplayer, Local Multiplayer 4-Pemain, dan AI Bot cerdas.
+        </p>
+
+        <!-- Primary & Auth CTA Row -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 w-full sm:w-auto mb-6">
+          <button onclick="navigate('modes')" class="btn-royal-gold font-serif font-black text-sm sm:text-base tracking-[0.16em] uppercase px-8 py-4 rounded-xl flex items-center gap-2.5">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            PLAY NOW
+          </button>
+
+          <button onclick="openAuthModal('login')" class="px-6 py-4 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-gold-500/45 text-gold-300 font-bold text-xs sm:text-sm uppercase tracking-wider transition">
+            LOGIN
+          </button>
+
+          <button onclick="openAuthModal('register')" class="px-6 py-4 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-500/45 text-emerald-200 font-bold text-xs sm:text-sm uppercase tracking-wider transition">
+            REGISTER
+          </button>
+        </div>
+
+        <!-- Quick Navigation Cards -->
+        <div class="grid grid-cols-3 gap-3 w-full max-w-lg">
+          <button onclick="navigate('modes')" class="casino-panel hover:border-gold-400 rounded-xl p-3 text-center transition">
+            <span class="block font-serif font-bold text-xs sm:text-sm text-gold-300">GAME MODES</span>
+            <span class="text-[11px] text-gray-400">Hold’em & Capsa</span>
+          </button>
+          <button onclick="navigate('profile')" class="casino-panel hover:border-gold-400 rounded-xl p-3 text-center transition">
+            <span class="block font-serif font-bold text-xs sm:text-sm text-gold-300">PROFILE</span>
+            <span class="text-[11px] text-gray-400">Statistik & Chip</span>
+          </button>
+          <button onclick="navigate('settings')" class="casino-panel hover:border-gold-400 rounded-xl p-3 text-center transition">
+            <span class="block font-serif font-bold text-xs sm:text-sm text-gold-300">SETTINGS</span>
+            <span class="text-[11px] text-gray-400">Suara & Meja</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Classic Oval Card Table Illustration -->
+      <div class="lg:col-span-5 flex items-center justify-center">
+        <div class="oval-table-rim w-full max-w-md h-72 sm:h-80 p-3 flex items-center justify-center">
+          <div class="oval-table-felt w-full h-full flex flex-col items-center justify-center p-4">
+            <!-- Hero Emblem SVG -->
+            <svg class="w-24 h-24 sm:w-28 sm:h-28 mb-2 drop-shadow-[0_10px_22px_rgba(0,0,0,0.7)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="heroCrown" x1="20" y1="12" x2="100" y2="105" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FBF0C9"/>
+                  <stop offset="50%" stop-color="#D4AF37"/>
+                  <stop offset="100%" stop-color="#856714"/>
+                </linearGradient>
+              </defs>
+              <!-- Crown -->
+              <path d="M40 28L47 16L60 24L73 16L80 28H40Z" fill="url(#heroCrown)"/>
+              <circle cx="47" cy="13.5" r="2.2" fill="#FBF0C9"/>
+              <circle cx="60" cy="11.5" r="2.6" fill="#FBF0C9"/>
+              <circle cx="73" cy="13.5" r="2.2" fill="#FBF0C9"/>
+              <!-- Tilted Ace of Spades -->
+              <g transform="rotate(-15 47 68)">
+                <rect x="28" y="36" width="36" height="54" rx="5" fill="#FAF8F2" stroke="#D4AF37" stroke-width="2"/>
+                <text x="34" y="50" fill="#111827" font-family="Georgia,serif" font-weight="900" font-size="13">A</text>
+                <path d="M46 55C46 55 37 62 37 68C37 71.5 40 74 43 74C44.5 74 45.5 73 46 72L44.5 78H47.5L46 72C46.5 73 47.5 74 49 74C52 74 55 71.5 55 68C55 62 46 55 46 55Z" fill="#111827"/>
+              </g>
+              <!-- Tilted Ace of Hearts -->
+              <g transform="rotate(15 73 68)">
+                <rect x="56" y="36" width="36" height="54" rx="5" fill="#FAF8F2" stroke="#D4AF37" stroke-width="2"/>
+                <text x="62" y="50" fill="#B91C1C" font-family="Georgia,serif" font-weight="900" font-size="13">A</text>
+                <path d="M74 75C74 75 65 68 65 62C65 59 67.5 56.5 70.5 56.5C72.2 56.5 73.4 57.5 74 58.8C74.6 57.5 75.8 56.5 77.5 56.5C80.5 56.5 83 59 83 62C83 68 74 75 74 75Z" fill="#B91C1C"/>
+              </g>
+            </svg>
+            <div class="font-serif font-bold text-xs sm:text-sm tracking-[0.22em] text-gold-300 uppercase">Royal Oval Felt</div>
+            <div class="text-[11px] text-emerald-200/80 mt-0.5">4 Kursi • Sinkronisasi Real-Time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="w-full text-center text-[11px] text-gray-500 border-t border-gold-500/15 pt-4 mt-8">
+      HELENA’S ROYAL FLUSH — THE CLASSIC CARD EXPERIENCE • Hiburan Chip Virtual Tanpa Uang Asli
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: GAME MODES SELECTION                                          -->
+  <!-- ===================================================================== -->
+  <section id="view-modes" class="app-view flex-col flex-1 px-4 py-6 sm:py-8 max-w-6xl mx-auto w-full">
+    <div class="text-center mb-6">
+      <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-400">Langkah 1 & 2</span>
+      <h2 class="font-serif text-2xl sm:text-4xl font-black gold-gradient-text mt-1">PILIH PERMAINAN & MODE</h2>
+    </div>
+
+    <!-- Step 1: Select Card Game -->
+    <div class="mb-7">
+      <h3 class="font-serif text-sm sm:text-base font-bold text-gold-300 uppercase tracking-wider mb-3 flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-gold-500 text-obsidian-950 font-black text-xs inline-flex items-center justify-center">1</span>
+        Pilih Jenis Permainan Kartu
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Game A: Texas Hold'em -->
+        <div id="card-select-texas" onclick="chooseGameVariant('texas')" class="casino-panel rounded-2xl p-5 sm:p-6 cursor-pointer border-2 border-gold-400 bg-gold-500/10 transition-all">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40">2–4 Pemain • Community Cards</span>
+              <h4 class="font-serif text-xl sm:text-2xl font-bold text-white mt-2">Texas Hold’em Poker</h4>
+            </div>
+            <span id="badge-selected-texas" class="w-6 h-6 rounded-full bg-gold-400 text-obsidian-950 font-black text-xs inline-flex items-center justify-center shrink-0">✓</span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-3">
+            2 kartu pribadi, 5 kartu komunitas (Flop, Turn, River), sistem Small Blind (10) & Big Blind (20), aksi Check, Call, Raise, Fold, serta evaluator Royal Flush hingga Split Pot.
+          </p>
+          <button type="button" onclick="event.stopPropagation(); openRulesModal('texas')" class="text-xs font-bold text-gold-300 hover:underline">Lihat Aturan Texas Hold’em →</button>
+        </div>
+
+        <!-- Game B: Capsa Banting (Big Two) -->
+        <div id="card-select-capsa" onclick="chooseGameVariant('capsa')" class="casino-panel rounded-2xl p-5 sm:p-6 cursor-pointer border border-gold-500/25 hover:border-gold-400/70 transition-all">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/40">4 Pemain • 13 Kartu Per Pemain</span>
+              <h4 class="font-serif text-xl sm:text-2xl font-bold text-gold-300 mt-2">Capsa Banting (Big Two)</h4>
+            </div>
+            <span id="badge-selected-capsa" class="hidden w-6 h-6 rounded-full bg-gold-400 text-obsidian-950 font-black text-xs inline-flex items-center justify-center shrink-0">✓</span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-3">
+            1 deck 52 kartu tanpa joker (13 kartu/pemain). Pemegang 3♦ membuka permainan. Keluarkan Single, Pair, Triple, Straight, Flush, Full House, Four of a Kind, atau Straight Flush!
+          </p>
+          <button type="button" onclick="event.stopPropagation(); openRulesModal('capsa')" class="text-xs font-bold text-gold-300 hover:underline">Lihat Aturan Capsa Banting →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Select Play Mode -->
+    <div>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h3 class="font-serif text-sm sm:text-base font-bold text-gold-300 uppercase tracking-wider flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-gold-500 text-obsidian-950 font-black text-xs inline-flex items-center justify-center">2</span>
+          Pilih Mode Meja
+        </h3>
+        <span id="active-variant-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-300">
+          Permainan Aktif: Texas Hold’em Poker
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Mode 1: Player vs Bot -->
+        <div onclick="launchModeSetup('bot')" class="casino-panel rounded-2xl p-5 cursor-pointer hover:border-gold-400 hover:-translate-y-1 transition-all flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-950 border border-emerald-500/35 text-emerald-300 text-[10px] font-bold uppercase">Offline & Cepat</span>
+              <span class="text-gold-400 font-serif font-bold text-sm">1–3 BOT</span>
+            </div>
+            <h4 class="font-serif text-lg sm:text-xl font-bold text-gold-300 mb-1.5">Player vs Bot</h4>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+              Lawan 1 hingga 3 bot AI yang mematuhi aturan resmi tanpa mengintip kartu tersembunyi pemain lain.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between text-xs font-bold text-gold-300 uppercase">
+            <span>Atur Lawan Bot</span>
+            <span class="group-hover:translate-x-1 transition">→</span>
+          </div>
+        </div>
+
+        <!-- Mode 2: Local Multiplayer -->
+        <div onclick="launchModeSetup('local')" class="casino-panel rounded-2xl p-5 cursor-pointer hover:border-gold-400 hover:-translate-y-1 transition-all flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300 text-[10px] font-bold uppercase">1 Perangkat</span>
+              <span class="text-gold-400 font-serif font-bold text-sm">4 PEMAIN</span>
+            </div>
+            <h4 class="font-serif text-lg sm:text-xl font-bold text-gold-300 mb-1.5">Local Multiplayer</h4>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+              Bermain bergantian pada satu HP/laptop dengan layar privasi kartu otomatis di setiap perpindahan giliran.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between text-xs font-bold text-gold-300 uppercase">
+            <span>Atur Pemain Lokal</span>
+            <span class="group-hover:translate-x-1 transition">→</span>
+          </div>
+        </div>
+
+        <!-- Mode 3: Online Multiplayer -->
+        <div onclick="launchModeSetup('online')" class="casino-panel rounded-2xl p-5 cursor-pointer hover:border-gold-400 hover:-translate-y-1 transition-all flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-950 border border-emerald-500/35 text-emerald-300 text-[10px] font-bold uppercase">Multi-Perangkat</span>
+              <span class="text-gold-400 font-serif font-bold text-sm">ROOM CODE</span>
+            </div>
+            <h4 class="font-serif text-lg sm:text-xl font-bold text-gold-300 mb-1.5">Online Multiplayer</h4>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+              Buat Room Publik atau Privat dengan kode unik 6 karakter, atau gabung ke meja teman secara real-time.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between text-xs font-bold text-gold-300 uppercase">
+            <span>Masuk ke Lobby</span>
+            <span class="group-hover:translate-x-1 transition">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inline Bot / Local Configuration Drawer when chosen -->
+    <div id="mode-setup-drawer" class="hidden mt-6 casino-panel rounded-2xl p-5 sm:p-6 max-w-2xl mx-auto w-full">
+      <div class="flex items-center justify-between pb-3 border-b border-gold-500/20 mb-4">
+        <h4 id="setup-drawer-title" class="font-serif text-lg font-bold text-gold-300">Konfigurasi Meja</h4>
+        <button onclick="document.getElementById('mode-setup-drawer').classList.add('hidden')" class="text-xs text-gray-400 hover:text-white px-2 py-1">✕ Tutup</button>
+      </div>
+
+      <!-- Bot Config -->
+      <div id="setup-bot-fields" class="hidden space-y-4">
+        <div id="setup-bot-count-row">
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Jumlah Bot Lawan (1–3 Bot)</label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" onclick="setBotCountOption(1)" data-bcount="1" class="bcount-btn py-2.5 rounded-xl border border-gold-500/30 bg-obsidian-850 text-xs sm:text-sm font-bold">1 Bot (2P)</button>
+            <button type="button" onclick="setBotCountOption(2)" data-bcount="2" class="bcount-btn py-2.5 rounded-xl border border-gold-500/30 bg-obsidian-850 text-xs sm:text-sm font-bold">2 Bot (3P)</button>
+            <button type="button" onclick="setBotCountOption(3)" data-bcount="3" class="bcount-btn py-2.5 rounded-xl border border-gold-400 bg-gold-500/20 text-gold-300 text-xs sm:text-sm font-bold">3 Bot (4P)</button>
+          </div>
+        </div>
+        <div id="setup-capsa-bot-note" class="hidden p-3 rounded-xl bg-emerald-950/70 border border-emerald-500/35 text-xs text-emerald-200">
+          Capsa Banting dimainkan oleh <strong>4 Pemain penuh</strong> (Anda + 3 AI Bot, masing-masing 13 kartu).
+        </div>
+        <button onclick="confirmStartBotMatch()" class="btn-royal-gold w-full py-3.5 rounded-xl font-serif font-black text-sm uppercase tracking-widest">
+          MULAI MEJA VS BOT
+        </button>
+      </div>
+
+      <!-- Local Multiplayer Config -->
+      <div id="setup-local-fields" class="hidden space-y-4">
+        <div id="setup-local-count-row">
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Jumlah Pemain Lokal</label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" onclick="setLocalCountOption(2)" data-lcount="2" class="lcount-btn py-2 rounded-xl border border-gold-500/30 bg-obsidian-850 text-xs font-bold">2 Pemain</button>
+            <button type="button" onclick="setLocalCountOption(3)" data-lcount="3" class="lcount-btn py-2 rounded-xl border border-gold-500/30 bg-obsidian-850 text-xs font-bold">3 Pemain</button>
+            <button type="button" onclick="setLocalCountOption(4)" data-lcount="4" class="lcount-btn py-2 rounded-xl border border-gold-400 bg-gold-500/20 text-gold-300 text-xs font-bold">4 Pemain</button>
+          </div>
+        </div>
+        <div id="setup-capsa-local-note" class="hidden p-3 rounded-xl bg-emerald-950/70 border border-emerald-500/35 text-xs text-emerald-200">
+          Capsa Banting menggunakan tepat <strong>4 Pemain</strong> (13 kartu per pemain) dengan Layar Privasi di setiap giliran.
+        </div>
+        <div id="setup-local-names-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <button onclick="confirmStartLocalMatch()" class="btn-royal-gold w-full py-3.5 rounded-xl font-serif font-black text-sm uppercase tracking-widest">
+          MULAI LOCAL MULTIPLAYER
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: MULTIPLAYER LOBBY (CREATE / JOIN / PUBLIC ROOMS / 4 SLOTS)    -->
+  <!-- ===================================================================== -->
+  <section id="view-lobby" class="app-view flex-col flex-1 px-4 py-6 max-w-5xl mx-auto w-full">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-400">Multiplayer Real-Time</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-black gold-gradient-text">LOBBY MEJA KARTU</h2>
+      </div>
+      <button onclick="navigate('modes')" class="px-3.5 py-2 rounded-xl bg-obsidian-850 border border-gold-500/30 text-xs font-bold text-gray-300 hover:text-gold-300">
+        ← Ganti Mode
+      </button>
+    </div>
+
+    <!-- LOBBY ENTRY: CREATE ROOM, JOIN BY CODE, & PUBLIC ROOMS -->
+    <div id="lobby-browser-section" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Create & Join Column -->
+      <div class="lg:col-span-5 space-y-5">
+        <!-- Create Room Card -->
+        <div class="casino-panel rounded-2xl p-5">
+          <h3 class="font-serif text-lg font-bold text-gold-300 mb-3">Create Room</h3>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Jenis Permainan</label>
+              <select id="lobby-create-variant" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/35 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-gold-400">
+                <option value="texas">Texas Hold’em Poker (2–4 Pemain)</option>
+                <option value="capsa">Capsa Banting / Big Two (4 Pemain)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Visibilitas Room</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="vis-btn-public" onclick="setRoomVisibility('public')" class="py-2 rounded-xl border border-gold-400 bg-gold-500/20 text-gold-300 text-xs font-bold">Room Publik</button>
+                <button type="button" id="vis-btn-private" onclick="setRoomVisibility('private')" class="py-2 rounded-xl border border-gold-500/25 bg-obsidian-950 text-gray-300 text-xs font-bold">Room Privat</button>
+              </div>
+            </div>
+            <button onclick="createMultiplayerRoom()" class="btn-royal-gold w-full py-3 rounded-xl font-serif font-black text-xs sm:text-sm uppercase tracking-wider">
+              + BUAT ROOM BARU
+            </button>
+          </div>
+        </div>
+
+        <!-- Join Room by Code Card -->
+        <div class="casino-panel rounded-2xl p-5">
+          <h3 class="font-serif text-lg font-bold text-gold-300 mb-1">Join Room (Kode Undangan)</h3>
+          <p class="text-xs text-gray-400 mb-3">Masukkan 6 kode unik room untuk bergabung (maksimal 4 pemain).</p>
+          <div class="flex gap-2">
+            <input id="input-join-code" type="text" maxlength="6" placeholder="KODE 6 HURUF" class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/40 text-center font-mono font-extrabold tracking-[0.22em] uppercase text-gold-300 focus:outline-none focus:border-gold-400" />
+            <button onclick="joinRoomByCode()" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 border border-emerald-400/45 text-white font-bold text-xs uppercase tracking-wider transition">
+              Join
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Public Rooms List Column -->
+      <div class="lg:col-span-7 casino-panel rounded-2xl p-5 flex flex-col">
+        <div class="flex items-center justify-between pb-3 border-b border-gold-500/20 mb-3">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-gold-300">Daftar Room Publik Tersedia</h3>
+            <p class="text-[11px] text-gray-400">Buka tab browser baru untuk menguji sinkronisasi multi-perangkat secara langsung.</p>
+          </div>
+          <button onclick="renderPublicRoomsList()" class="px-2.5 py-1.5 rounded-lg bg-obsidian-850 border border-gold-500/30 text-[11px] font-bold text-gold-300">↻ Refresh</button>
+        </div>
+        <div id="public-rooms-container" class="space-y-2.5 flex-1 overflow-y-auto max-h-[340px]">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVE ROOM WAITING LOBBY (4 SLOTS) -->
+    <div id="lobby-active-room-section" class="hidden casino-panel rounded-2xl p-5 sm:p-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-gold-500/20 mb-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="room-badge-variant" class="px-2.5 py-0.5 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold uppercase">Texas Hold’em</span>
+            <span id="room-badge-vis" class="px-2.5 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300 text-[10px] font-bold uppercase">Publik</span>
+            <span class="text-xs text-gray-400">Host: <strong id="room-host-name" class="text-white">-</strong></span>
+          </div>
+          <div class="flex items-center gap-3 mt-2">
+            <span id="room-code-text" class="font-mono text-2xl sm:text-3xl font-black tracking-[0.2em] text-gold-400">------</span>
+            <button onclick="copyActiveRoomCode()" class="px-3 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 border border-gold-500/35 text-xs font-bold text-gold-300 transition">
+              Copy Room Code
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="toggleMyReadyStatus()" id="btn-toggle-ready" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 border border-emerald-400/45 text-white font-bold text-xs uppercase tracking-wider transition">
+            ✓ Ready
+          </button>
+          <button onclick="leaveActiveRoom()" class="px-4 py-2.5 rounded-xl bg-red-950/85 hover:bg-red-900 border border-red-500/45 text-red-200 font-bold text-xs uppercase tracking-wider transition">
+            Leave Room
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Player Slots -->
+      <div id="lobby-four-slots-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Host Action Footer -->
+      <div id="lobby-host-action-bar" class="flex flex-col sm:flex-row gap-3">
+        <button onclick="addBotsToEmptyRoomSlots()" class="flex-1 py-3.5 px-4 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-gold-500/35 text-gold-300 font-bold text-xs sm:text-sm transition">
+          + Isi Kursi Kosong dengan AI Bot
+        </button>
+        <button id="btn-host-start-match" onclick="hostStartMultiplayerMatch()" class="btn-royal-gold flex-1 py-3.5 px-4 rounded-xl font-serif font-black text-xs sm:text-sm uppercase tracking-wider">
+          START GAME
+        </button>
+      </div>
+      <p id="lobby-guest-waiting-banner" class="hidden text-center text-xs text-gold-300 bg-obsidian-950/80 py-3 rounded-xl border border-gold-500/20">
+        Menunggu Host memulai permainan... Pastikan status Anda Ready.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: OVAL GAME TABLE (UNIFIED ARENA FOR TEXAS HOLD'EM & CAPSA)     -->
+  <!-- ===================================================================== -->
+  <section id="view-table" class="app-view flex-col flex-1 w-full max-w-7xl mx-auto px-2 sm:px-4 py-2 sm:py-3 select-none">
+    <!-- Top Table Status HUD -->
+    <div class="w-full flex flex-wrap items-center justify-between gap-2 bg-obsidian-900/95 border border-gold-500/30 rounded-xl px-3 py-2 mb-2">
+      <div class="flex items-center gap-2">
+        <button onclick="promptLeaveTable()" class="px-2.5 py-1.5 rounded-lg bg-obsidian-850 hover:bg-red-950/70 border border-gold-500/25 text-xs font-bold text-gray-300 hover:text-red-300 transition">
+          ← Keluar
+        </button>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span id="table-game-title" class="font-serif font-bold text-xs sm:text-sm text-gold-300">TEXAS HOLD’EM</span>
+            <span id="table-mode-tag" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-bold uppercase">VS BOT</span>
+          </div>
+          <div id="table-round-sub" class="text-[11px] text-gray-400">Ronde #1 • Pre-Flop</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="grantPracticeChips()" class="px-2.5 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-emerald-400/45 text-emerald-300 text-[11px] sm:text-xs font-extrabold transition">
+          +1.000 Chip Latihan
+        </button>
+        <button onclick="toggleActionLogDrawer()" class="px-2.5 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 border border-gold-500/35 text-gold-300 text-[11px] sm:text-xs font-bold transition">
+          Riwayat Aksi
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Table + Side Log Grid -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+      <!-- Oval Table Column -->
+      <div class="lg:col-span-9 flex flex-col justify-between">
+        <div class="relative flex-1 flex items-center justify-center my-1 min-h-[395px] sm:min-h-[450px]">
+          <!-- OVAL EMERALD TABLE -->
+          <div class="oval-table-rim w-full max-w-4xl h-[340px] sm:h-[400px] p-2.5 sm:p-3.5 flex items-center justify-center">
+            <div class="oval-table-felt w-full h-full flex flex-col items-center justify-center px-3 relative">
+              <!-- Subtle Felt Branding -->
+              <div class="pointer-events-none text-center opacity-20 mb-1">
+                <div class="font-serif text-xs sm:text-sm font-black tracking-[0.25em] text-gold-200">HELENA’S ROYAL FLUSH</div>
+                <div class="text-[8px] sm:text-[9px] tracking-[0.28em] text-gold-300 uppercase">Four Players • One Table</div>
+              </div>
+
+              <!-- Center Pot / Active Combo Indicator -->
+              <div id="table-center-badge" class="z-10 mb-2 px-4 py-1 rounded-full bg-obsidian-950/90 border border-gold-500/50 shadow-lg flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-br from-gold-200 to-gold-600 text-obsidian-950 font-black text-[9px] inline-flex items-center justify-center">$</span>
+                <span id="table-center-label" class="text-[11px] sm:text-xs uppercase font-bold text-gray-300">Total Pot:</span>
+                <span id="table-center-value" class="font-mono font-black text-sm sm:text-base text-gold-300">0</span>
+              </div>
+
+              <!-- Center Cards Area (5 Community Cards for Hold'em OR Last Played Combo for Capsa) -->
+              <div id="table-center-cards" class="z-10 flex items-center justify-center gap-1.5 sm:gap-2.5 min-h-[70px] sm:min-h-[96px]">
+                <!-- Populated dynamically -->
+              </div>
+
+              <!-- Center Status Banner -->
+              <div class="z-20 mt-2.5 text-center">
+                <span id="table-status-banner" class="inline-block text-[11px] sm:text-xs font-semibold text-ivory-100 bg-obsidian-950/75 px-3.5 py-1 rounded-full border border-gold-500/25">
+                  Menyiapkan meja...
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 SEAT POSITIONS AROUND OVAL TABLE -->
+          <!-- Seat 2 (Top - Pemain 3) -->
+          <div id="seat-pod-2" class="absolute top-0 left-1/2 -translate-x-1/2 z-20"></div>
+          <!-- Seat 1 (Left - Pemain 2) -->
+          <div id="seat-pod-1" class="absolute left-0 sm:left-1 top-1/2 -translate-y-1/2 z-20"></div>
+          <!-- Seat 3 (Right - Pemain 4) -->
+          <div id="seat-pod-3" class="absolute right-0 sm:right-1 top-1/2 -translate-y-1/2 z-20"></div>
+          <!-- Seat 0 (Bottom - Pemain 1) -->
+          <div id="seat-pod-0" class="absolute bottom-0 left-1/2 -translate-x-1/2 z-20"></div>
+
+          <!-- LOCAL MULTIPLAYER PRIVACY SCREEN OVERLAY -->
+          <div id="local-privacy-overlay" class="hidden absolute inset-0 z-30 rounded-3xl bg-obsidian-950/96 backdrop-blur-md border border-gold-500/45 flex flex-col items-center justify-center text-center p-6">
+            <div class="w-14 h-14 rounded-full bg-gold-500/15 border border-gold-400 flex items-center justify-center text-gold-300 mb-3">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-[0.24em] text-gold-400 mb-1">GILIRAN PEMAIN BERIKUTNYA</span>
+            <h3 id="privacy-next-player-name" class="font-serif text-2xl sm:text-3xl font-black text-white mb-2">Pemain 2</h3>
+            <p class="text-xs sm:text-sm text-gray-400 max-w-sm mb-5">Pastikan pemain lain tidak melihat layar. Tekan tombol di bawah untuk melihat kartu pribadi Anda.</p>
+            <button onclick="unlockLocalPrivacyCurtain()" class="btn-royal-gold px-7 py-3.5 rounded-xl font-serif font-black text-xs sm:text-sm uppercase tracking-wider">
+              LIHAT KARTU SAYA
+            </button>
+          </div>
+        </div>
+
+        <!-- BOTTOM GAME CONTROLS CONTAINER -->
+        <div class="w-full bg-obsidian-900/95 border border-gold-500/30 rounded-2xl p-2.5 sm:p-3.5 shadow-2xl">
+          <!-- A. TEXAS HOLD'EM CONTROLS -->
+          <div id="controls-texas-panel" class="hidden">
+            <!-- Showdown Next Hand Bar -->
+            <div id="texas-showdown-bar" class="hidden flex-col sm:flex-row items-center justify-between gap-3 py-1">
+              <div class="text-center sm:text-left">
+                <div id="texas-winner-headline" class="font-serif font-bold text-gold-300 text-sm sm:text-base">Pemenang Ronde</div>
+                <div id="texas-winner-sub" class="text-xs text-gray-300">Kombinasi Terbaik</div>
+              </div>
+              <button id="btn-texas-next-round" onclick="startNextTexasRound()" class="btn-royal-gold w-full sm:w-auto px-6 py-3 rounded-xl font-serif font-black text-xs sm:text-sm uppercase tracking-wider">
+                Ronde Berikutnya →
+              </button>
+            </div>
+
+            <!-- Active Betting Console -->
+            <div id="texas-betting-bar" class="space-y-2.5">
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+                <div class="flex items-center justify-between sm:justify-start gap-2 bg-obsidian-950 px-3 py-1.5 rounded-xl border border-gold-500/20">
+                  <span class="text-[11px] text-gray-400">Kombinasi Anda:</span>
+                  <span id="texas-live-hand-name" class="text-xs font-extrabold text-gold-300">High Card</span>
+                </div>
+
+                <!-- Numeric Raise Input & Presets -->
+                <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950 px-2.5 py-1.5 rounded-xl border border-gold-500/20">
+                  <button type="button" onclick="applyTexasRaisePreset('min')" class="px-2 py-1 rounded bg-obsidian-800 hover:bg-gold-500/20 text-[10px] font-bold text-gold-300 border border-gold-500/25">Min</button>
+                  <button type="button" onclick="applyTexasRaisePreset('2x')" class="px-2 py-1 rounded bg-obsidian-800 hover:bg-gold-500/20 text-[10px] font-bold text-gold-300 border border-gold-500/25">2x</button>
+                  <button type="button" onclick="applyTexasRaisePreset('pot')" class="px-2 py-1 rounded bg-obsidian-800 hover:bg-gold-500/20 text-[10px] font-bold text-gold-300 border border-gold-500/25">Pot</button>
+                  <button type="button" onclick="applyTexasRaisePreset('allin')" class="px-2 py-1 rounded bg-obsidian-800 hover:bg-gold-500/20 text-[10px] font-bold text-amber-300 border border-amber-500/30">All-In</button>
+                  <label class="text-[11px] text-gray-400 ml-1">Raise:</label>
+                  <input id="texas-raise-input" type="number" min="40" step="10" value="40" oninput="syncTexasRaiseButtonLabel()" class="w-20 px-2 py-1 rounded bg-obsidian-850 border border-gold-500/40 font-mono font-bold text-xs text-gold-300 text-right focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                <button id="btn-tx-fold" onclick="submitTexasAction('fold')" class="py-3 rounded-xl bg-gradient-to-b from-red-900 to-red-950 hover:from-red-800 border border-red-500/40 text-red-100 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition disabled:opacity-40">
+                  Fold
+                </button>
+                <button id="btn-tx-call" onclick="submitTexasAction('call')" class="py-3 rounded-xl bg-gradient-to-b from-emerald-800 to-emerald-950 hover:from-emerald-700 border border-emerald-400/40 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider transition disabled:opacity-40">
+                  Check
+                </button>
+                <button id="btn-tx-raise" onclick="submitTexasAction('raise')" class="btn-royal-gold py-3 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider">
+                  Raise 40
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- B. CAPSA BANTING (BIG TWO) CONTROLS -->
+          <div id="controls-capsa-panel" class="hidden space-y-2">
+            <!-- Live Combination Validator Badge + Sort Toggle -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 bg-obsidian-950 px-3 py-1.5 rounded-xl border border-gold-500/25 flex-1 min-w-[200px]">
+                <span id="capsa-validator-dot" class="w-2.5 h-2.5 rounded-full bg-gray-500 shrink-0"></span>
+                <span id="capsa-validator-text" class="text-[11px] sm:text-xs font-bold text-gray-300 truncate">Pilih kartu untuk membentuk kombinasi</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleCapsaSort()" id="btn-capsa-sort-mode" class="px-2.5 py-1.5 rounded-lg bg-obsidian-850 border border-gold-500/30 text-[11px] font-bold text-gold-300">
+                  Urut: Angka
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive 13-Card Fan -->
+            <div class="w-full overflow-x-auto pt-4 pb-1">
+              <div id="capsa-hand-fan" class="flex items-end justify-center min-h-[84px] sm:min-h-[104px] px-2"></div>
+            </div>
+
+            <!-- Action Buttons: Reset Pilihan, Pass, Play Card -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-3">
+              <button id="btn-cp-reset" onclick="resetCapsaSelection()" class="py-3 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-gold-500/35 text-gray-200 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition disabled:opacity-40">
+                Reset Pilihan
+              </button>
+              <button id="btn-cp-pass" onclick="submitCapsaPass()" class="py-3 rounded-xl bg-gradient-to-b from-red-900 to-red-950 hover:from-red-800 border border-red-500/40 text-red-100 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition disabled:opacity-40">
+                Pass
+              </button>
+              <button id="btn-cp-play" onclick="submitCapsaPlayCard()" disabled class="btn-royal-gold py-3 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider">
+                Play Card
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Round Action History Log -->
+      <aside id="table-action-log-aside" class="hidden lg:flex lg:col-span-3 casino-panel rounded-2xl p-4 flex-col max-h-[600px]">
+        <div class="flex items-center justify-between pb-2.5 border-b border-gold-500/20 mb-2.5">
+          <h3 class="font-serif font-bold text-xs uppercase tracking-wider text-gold-300">Riwayat Aksi Ronde</h3>
+          <span class="text-[10px] text-emerald-400 font-bold">LIVE LOG</span>
+        </div>
+        <div id="desktop-action-log-list" class="flex-1 overflow-y-auto space-y-2 text-xs pr-1">
+          <p class="text-gray-500 text-center py-6">Belum ada aksi pada ronde ini.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 5: PROFILE PAGE                                                  -->
+  <!-- ===================================================================== -->
+  <section id="view-profile" class="app-view flex-col flex-1 px-4 py-6 max-w-4xl mx-auto w-full">
+    <div class="mb-5">
+      <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-400">Identitas & Rekam Jejak</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-black gold-gradient-text">PROFIL PEMAIN</h2>
+    </div>
+
+    <div class="casino-panel rounded-2xl p-5 sm:p-7 space-y-6">
+      <!-- Avatar, Username & Logout -->
+      <div class="flex flex-col sm:flex-row items-center gap-5 pb-5 border-b border-gold-500/20">
+        <div id="profile-avatar-box" class="w-20 h-20 rounded-full bg-obsidian-950 border-2 border-gold-400 p-2 shrink-0"></div>
+        <div class="flex-1 w-full text-center sm:text-left">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
+            <span id="profile-account-badge" class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40">Akun Tamu</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="profile-username-input" type="text" maxlength="16" class="flex-1 px-3.5 py-2 rounded-xl bg-obsidian-950 border border-gold-500/35 text-sm font-bold text-white focus:outline-none focus:border-gold-400" />
+            <button onclick="saveProfileNameAndAvatar()" class="btn-royal-gold px-5 py-2 rounded-xl font-bold text-xs uppercase tracking-wider">Simpan</button>
+            <button id="btn-profile-logout" onclick="logoutCurrentUser()" class="hidden px-4 py-2 rounded-xl bg-red-950/80 border border-red-500/40 text-red-200 font-bold text-xs uppercase">Logout</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatar Selector -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-gold-300 mb-2.5">Pilih Avatar Kasino</label>
+        <div id="profile-avatar-options" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5"></div>
+      </div>
+
+      <!-- Chip Balance & Practice Top-Up -->
+      <div class="bg-gradient-to-r from-emerald-950/90 to-obsidian-950 border border-gold-500/35 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-center sm:text-left">
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Saldo Chip Virtual</span>
+          <span id="profile-chip-total" class="font-mono text-2xl font-black text-gold-300">1.000 Chip</span>
+        </div>
+        <button onclick="grantPracticeChips()" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 border border-emerald-400/45 text-white font-bold text-xs uppercase tracking-wider transition">
+          +1.000 Chip Latihan
+        </button>
+      </div>
+
+      <!-- Statistics Grid -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-obsidian-950 border border-gold-500/20 rounded-xl p-3.5 text-center">
+          <span class="text-[11px] text-gray-400 block">Total Main</span>
+          <span id="prof-stat-played" class="font-mono text-xl font-black text-white mt-0.5 block">0</span>
+        </div>
+        <div class="bg-obsidian-950 border border-gold-500/20 rounded-xl p-3.5 text-center">
+          <span class="text-[11px] text-gray-400 block">Menang</span>
+          <span id="prof-stat-wins" class="font-mono text-xl font-black text-emerald-400 mt-0.5 block">0</span>
+        </div>
+        <div class="bg-obsidian-950 border border-gold-500/20 rounded-xl p-3.5 text-center">
+          <span class="text-[11px] text-gray-400 block">Win Rate</span>
+          <span id="prof-stat-winrate" class="font-mono text-xl font-black text-gold-300 mt-0.5 block">0%</span>
+        </div>
+      </div>
+
+      <!-- Two History Columns: Chip Transaction History & Match History -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-obsidian-950 border border-gold-500/20 rounded-xl p-4">
+          <h4 class="font-serif font-bold text-xs uppercase tracking-wider text-gold-300 mb-2.5">Riwayat Perubahan Chip</h4>
+          <div id="profile-chip-history" class="space-y-2 max-h-48 overflow-y-auto text-xs">
+            <p class="text-gray-500">Belum ada transaksi chip.</p>
+          </div>
+        </div>
+        <div class="bg-obsidian-950 border border-gold-500/20 rounded-xl p-4">
+          <h4 class="font-serif font-bold text-xs uppercase tracking-wider text-gold-300 mb-2.5">Riwayat Pertandingan</h4>
+          <div id="profile-match-history" class="space-y-2 max-h-48 overflow-y-auto text-xs">
+            <p class="text-gray-500">Belum ada riwayat pertandingan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 6: SETTINGS PAGE                                                 -->
+  <!-- ===================================================================== -->
+  <section id="view-settings" class="app-view flex-col flex-1 px-4 py-6 max-w-3xl mx-auto w-full">
+    <div class="mb-5">
+      <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-400">Preferensi & Konfigurasi</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-black gold-gradient-text">PENGATURAN MEJA</h2>
+    </div>
+
+    <div class="casino-panel rounded-2xl p-5 sm:p-7 space-y-6">
+      <!-- Sound Effects Toggle -->
+      <div class="flex items-center justify-between pb-5 border-b border-gold-500/15">
+        <div>
+          <h3 class="font-bold text-sm sm:text-base text-white">Efek Suara Web Audio</h3>
+          <p class="text-xs text-gray-400">Suara pembagian kartu, denting taruhan chip, hentakan Capsa, dan fanfare kemenangan.</p>
+        </div>
+        <button id="btn-setting-sound" onclick="toggleSoundFX()" class="w-14 h-8 rounded-full bg-gold-500 p-1 flex items-center justify-end transition">
+          <span class="w-6 h-6 rounded-full bg-obsidian-950 shadow"></span>
+        </button>
+      </div>
+
+      <!-- Animation Speed -->
+      <div class="pb-5 border-b border-gold-500/15">
+        <h3 class="font-bold text-sm sm:text-base text-white mb-2">Kecepatan Animasi Kartu</h3>
+        <div class="grid grid-cols-3 gap-2.5">
+          <button onclick="updateAnimSpeed('normal')" id="set-anim-normal" class="py-2.5 rounded-xl border border-gold-400 bg-gold-500/20 text-gold-300 text-xs font-bold">Klasik</button>
+          <button onclick="updateAnimSpeed('fast')" id="set-anim-fast" class="py-2.5 rounded-xl border border-gold-500/25 bg-obsidian-950 text-gray-300 text-xs font-bold">Cepat</button>
+          <button onclick="updateAnimSpeed('off')" id="set-anim-off" class="py-2.5 rounded-xl border border-gold-500/25 bg-obsidian-950 text-gray-300 text-xs font-bold">Minimal</button>
+        </div>
+      </div>
+
+      <!-- Felt Color Theme -->
+      <div class="pb-5 border-b border-gold-500/15">
+        <h3 class="font-bold text-sm sm:text-base text-white mb-2">Warna Kain Meja Oval</h3>
+        <div class="grid grid-cols-3 gap-2.5">
+          <button onclick="updateFeltPalette('emerald')" id="set-felt-emerald" class="p-3 rounded-xl border border-gold-400 bg-obsidian-950 flex flex-col items-center gap-1.5">
+            <span class="w-7 h-7 rounded-full bg-[#0b3f25] border-2 border-gold-400"></span>
+            <span class="text-xs font-bold text-gold-300">Royal Emerald</span>
+          </button>
+          <button onclick="updateFeltPalette('forest')" id="set-felt-forest" class="p-3 rounded-xl border border-gold-500/25 bg-obsidian-950 flex flex-col items-center gap-1.5">
+            <span class="w-7 h-7 rounded-full bg-[#154c2c] border-2 border-gray-500"></span>
+            <span class="text-xs font-bold text-gray-300">Classic Forest</span>
+          </button>
+          <button onclick="updateFeltPalette('obsidian')" id="set-felt-obsidian" class="p-3 rounded-xl border border-gold-500/25 bg-obsidian-950 flex flex-col items-center gap-1.5">
+            <span class="w-7 h-7 rounded-full bg-[#141c18] border-2 border-gray-500"></span>
+            <span class="text-xs font-bold text-gray-300">Obsidian Felt</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Firebase Config JSON -->
+      <div>
+        <h3 class="font-bold text-sm sm:text-base text-gold-300 mb-1">Konfigurasi Firebase Cloud (Opsional)</h3>
+        <p class="text-xs text-gray-400 mb-2.5">Secara default multiplayer online berjalan langsung antar tab browser. Tempel JSON <code class="text-gold-300">firebaseConfig</code> Anda di sini jika ingin menghubungkan proyek Firebase eksternal.</p>
+        <textarea id="settings-firebase-json" rows="3" placeholder='{"apiKey":"...","databaseURL":"https://...","projectId":"..."}' class="w-full p-3 rounded-xl bg-obsidian-950 border border-gold-500/30 font-mono text-xs text-ivory-100 focus:outline-none focus:border-gold-400 mb-2"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="saveFirebaseConfigJson()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 border border-emerald-400/40 text-xs font-bold text-white">Simpan Konfigurasi</button>
+          <button onclick="resetAllApplicationData()" class="px-4 py-2 rounded-xl bg-red-950/80 border border-red-500/40 text-xs font-bold text-red-200 ml-auto">Reset Semua Data</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: LOGIN & REGISTER                                               -->
+  <!-- ===================================================================== -->
+  <div id="modal-auth" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="casino-panel rounded-2xl w-full max-w-md p-6 relative">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-obsidian-850 text-gray-400 hover:text-white">✕</button>
+
+      <div class="text-center mb-5">
+        <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-gold-400">Helena’s Royal Flush</span>
+        <h3 id="auth-modal-heading" class="font-serif text-2xl font-black text-white mt-1">Login Akun Pemain</h3>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="grid grid-cols-2 gap-2 mb-4">
+        <button id="tab-auth-login" onclick="switchAuthTab('login')" class="py-2 rounded-xl bg-gold-500/20 border border-gold-400 text-gold-300 font-bold text-xs uppercase">Login</button>
+        <button id="tab-auth-register" onclick="switchAuthTab('register')" class="py-2 rounded-xl bg-obsidian-950 border border-gold-500/25 text-gray-400 font-bold text-xs uppercase">Register</button>
+      </div>
+
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+        <div id="auth-username-field" class="hidden">
+          <label class="block text-xs font-bold text-gray-300 mb-1">Username Unik</label>
+          <input id="auth-input-username" type="text" maxlength="16" placeholder="Contoh: RoyalAce" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/35 text-sm text-white focus:outline-none focus:border-gold-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">Email</label>
+          <input id="auth-input-email" type="email" required placeholder="pemain@helenaroyal.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/35 text-sm text-white focus:outline-none focus:border-gold-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">Password</label>
+          <input id="auth-input-password" type="password" required minlength="4" placeholder="Minimal 4 karakter" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/35 text-sm text-white focus:outline-none focus:border-gold-400" />
+        </div>
+        <button type="submit" id="auth-submit-btn" class="btn-royal-gold w-full py-3 rounded-xl font-serif font-black text-xs sm:text-sm uppercase tracking-wider">
+          MASUK KE MEJA
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: MOBILE ACTION LOG DRAWER                                       -->
+  <!-- ===================================================================== -->
+  <div id="modal-action-log" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="casino-panel rounded-2xl w-full max-w-md max-h-[80vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-gold-500/20">
+        <h3 class="font-serif font-bold text-base text-gold-300">Riwayat Aksi Ronde</h3>
+        <button onclick="document.getElementById('modal-action-log').classList.add('hidden')" class="px-2 py-1 rounded bg-obsidian-850 text-gray-300">✕</button>
+      </div>
+      <div id="mobile-action-log-list" class="p-4 overflow-y-auto space-y-2 text-xs flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: CAPSA BANTING ROUND VICTORY                                    -->
+  <!-- ===================================================================== -->
+  <div id="modal-capsa-result" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="casino-panel rounded-2xl w-full max-w-lg max-h-[86vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-gold-500/25 text-center bg-gradient-to-b from-gold-500/15 to-transparent">
+        <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-gold-400">Capsa Banting Selesai</span>
+        <h3 id="capsa-res-title" class="font-serif text-2xl font-black text-white mt-1">Pemain 1 Menang!</h3>
+        <p id="capsa-res-sub" class="text-xs text-emerald-300 font-bold mt-0.5">+180 Chip Virtual</p>
+      </div>
+      <div id="capsa-res-breakdown" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+      <div class="p-4 border-t border-gold-500/20 grid grid-cols-2 gap-3 bg-obsidian-950">
+        <button onclick="exitTableToHome()" class="py-3 rounded-xl bg-obsidian-850 border border-gold-500/30 text-xs font-bold uppercase text-gray-200">Menu Utama</button>
+        <button onclick="startNextCapsaRound()" class="btn-royal-gold py-3 rounded-xl font-serif font-black text-xs uppercase tracking-wider">Ronde Baru</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: RULES GUIDE (TEXAS HOLD'EM & CAPSA BANTING)                    -->
+  <!-- ===================================================================== -->
+  <div id="modal-rules" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="casino-panel rounded-2xl w-full max-w-lg max-h-[84vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-gold-500/20">
+        <h3 class="font-serif font-bold text-lg text-gold-300">Panduan Aturan Permainan</h3>
+        <button onclick="document.getElementById('modal-rules').classList.add('hidden')" class="px-2 py-1 rounded bg-obsidian-850 text-gray-300">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 px-5 pt-3">
+        <button id="rules-tab-btn-texas" onclick="switchRulesModalTab('texas')" class="py-2 rounded-lg bg-gold-500/20 border border-gold-400 text-gold-300 font-bold text-xs uppercase">Texas Hold’em</button>
+        <button id="rules-tab-btn-capsa" onclick="switchRulesModalTab('capsa')" class="py-2 rounded-lg bg-obsidian-950 border border-gold-500/25 text-gray-400 font-bold text-xs uppercase">Capsa Banting</button>
+      </div>
+      <div id="rules-body-texas" class="p-5 overflow-y-auto space-y-3 text-xs sm:text-sm text-gray-300 leading-relaxed">
+        <p><strong class="text-gold-300">1. Kartu & Blind:</strong> Setiap pemain mendapat 2 kartu pribadi. Small Blind (10) & Big Blind (20) dipasang bergiliran searah jarum jam dari tombol Dealer (D).</p>
+        <p><strong class="text-gold-300">2. Babak Taruhan:</strong> Pre-Flop → Flop (3 kartu komunitas) → Turn (1 kartu) → River (1 kartu) → Showdown.</p>
+        <p><strong class="text-gold-300">3. Urutan Kombinasi:</strong> Royal Flush &gt; Straight Flush &gt; Four of a Kind &gt; Full House &gt; Flush &gt; Straight &gt; Three of a Kind &gt; Two Pair &gt; One Pair &gt; High Card.</p>
+      </div>
+      <div id="rules-body-capsa" class="hidden p-5 overflow-y-auto space-y-3 text-xs sm:text-sm text-gray-300 leading-relaxed">
+        <p><strong class="text-gold-300">1. Pembagian & Pembukaan:</strong> 4 pemain masing-masing menerima 13 kartu dari 1 deck 52 kartu. Pemegang <strong>3♦</strong> membuka Ronde 1 dan wajib menyertakan 3♦.</p>
+        <p><strong class="text-gold-300">2. Urutan Nilai & Bunga:</strong> Nilai: <code>3 &lt; 4 &lt; 5 &lt; 6 &lt; 7 &lt; 8 &lt; 9 &lt; 10 &lt; J &lt; Q &lt; K &lt; A &lt; 2</code>. Bunga: <code>♦ &lt; ♣ &lt; ♥ &lt; ♠</code>.</p>
+        <p><strong class="text-gold-300">3. Kombinasi Sah:</strong> Single (1), Pair (2), Triple (3), dan Kombinasi 5 Kartu: <strong>Straight &lt; Flush &lt; Full House &lt; Four of a Kind &lt; Straight Flush</strong>. Jika 3 pemain Pass berturut-turut, pemain terakhir mendapat Kontrol Bebas.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: CUSTOM CONFIRMATION DIALOG (REPLACES window.confirm)           -->
+  <!-- ===================================================================== -->
+  <div id="modal-confirm-dialog" class="hidden fixed inset-0 z-[110] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="casino-panel rounded-2xl w-full max-w-sm p-6 text-center">
+      <h4 id="confirm-dialog-title" class="font-serif text-lg font-bold text-gold-300 mb-2">Konfirmasi</h4>
+      <p id="confirm-dialog-desc" class="text-xs sm:text-sm text-gray-300 mb-5">Apakah Anda yakin?</p>
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="resolveConfirmDialog(false)" class="py-2.5 rounded-xl bg-obsidian-850 border border-gold-500/30 text-xs font-bold text-gray-300">Batal</button>
+        <button onclick="resolveConfirmDialog(true)" class="btn-royal-gold py-2.5 rounded-xl font-bold text-xs uppercase">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION SCRIPTS                                                   -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =======================================================================
+     * 1. WEB AUDIO API SOUND ENGINE (ZERO EXTERNAL AUDIO URLS)
+     * ======================================================================= */
+    class RoyalSoundFX {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      getContext() {
+        if (!this.enabled) return null;
+        if (!this.ctx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) this.ctx = new AudioContextClass();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      }
+
+      cardFlip() {
+        const ctx = this.getContext();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(560, t);
+        osc.frequency.exponentialRampToValueAtTime(150, t + 0.06);
+        gain.gain.setValueAtTime(0.14, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.07);
+      }
+
+      chipBet() {
+        const ctx = this.getContext();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        [2100, 3100].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t + i * 0.025);
+          gain.gain.setValueAtTime(0.09, t + i * 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + i * 0.025 + 0.085);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t + i * 0.025);
+          osc.stop(t + i * 0.025 + 0.09);
+        });
+      }
+
+      cardSlam() {
+        const ctx = this.getContext();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(160, t);
+        osc.frequency.exponentialRampToValueAtTime(38, t + 0.17);
+        gain.gain.setValueAtTime(0.32, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.2);
+      }
+
+      victoryFanfare() {
+        const ctx = this.getContext();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t + idx * 0.085);
+          gain.gain.setValueAtTime(0.14, t + idx * 0.085);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.085 + 0.34);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t + idx * 0.085);
+          osc.stop(t + idx * 0.085 + 0.36);
+        });
+      }
+    }
+
+    const SoundFX = new RoyalSoundFX();
+
+    /* =======================================================================
+     * 2. PERSISTENT STATE, ACCOUNTS, AVATARS & REAL-TIME SYNC BROKER
+     * ======================================================================= */
+    const STORE_KEY = 'helena_royal_flush_store_v1';
+    const ROOMS_KEY = 'helena_royal_flush_rooms_v1';
+    const tabSyncChannel = typeof BroadcastChannel !== 'undefined'
+      ? new BroadcastChannel('helena_royal_flush_bc')
+      : null;
+
+    const CLIENT_UID = 'usr_' + Math.random().toString(36).slice(2, 10);
+
+    const CASINO_AVATARS = [
+      {
+        id: 'helena',
+        name: 'Lady Helena',
+        svg: `<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="#131e18" stroke="#d4af37" stroke-width="2"/><path d="M14 18L18 11L24 16L30 11L34 18H14Z" fill="#d4af37"/><circle cx="24" cy="25" r="6" fill="#f6df94"/><path d="M13 39C14.5 33 18.5 31 24 31C29.5 31 33.5 33 35 39" stroke="#d4af37" stroke-width="2.4" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'spade',
+        name: 'Ace Spade',
+        svg: `<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="#0d1310" stroke="#d4af37" stroke-width="2"/><path d="M24 10C24 10 14 18 14 24.5C14 28 17 30.5 20.5 30.5C22.2 30.5 23.3 29.5 24 28.2L22.5 36H25.5L24 28.2C24.7 29.5 25.8 30.5 27.5 30.5C31 30.5 34 28 34 24.5C34 18 24 10 24 10Z" fill="#f6df94"/></svg>`
+      },
+      {
+        id: 'heart',
+        name: 'Royal Heart',
+        svg: `<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="#1c1410" stroke="#d4af37" stroke-width="2"/><path d="M24 35C24 35 13 27 13 19.5C13 15.8 16 13 19.5 13C21.6 13 23.2 14.1 24 15.6C24.8 14.1 26.4 13 28.5 13C32 13 35 15.8 35 19.5C35 27 24 35 24 35Z" fill="#d4af37"/></svg>`
+      },
+      {
+        id: 'diamond',
+        name: 'Emerald Gem',
+        svg: `<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="#0b3f25" stroke="#d4af37" stroke-width="2"/><path d="M24 10L35 24L24 38L13 24L24 10Z" fill="#f6df94"/><path d="M24 16L30 24L24 32L18 24L24 16Z" fill="#0b3f25"/></svg>`
+      },
+      {
+        id: 'vip',
+        name: 'VIP Chip',
+        svg: `<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="#101814" stroke="#d4af37" stroke-width="2.5"/><circle cx="24" cy="24" r="15" stroke="#f6df94" stroke-width="1.5" stroke-dasharray="4 3"/><text x="24" y="28" text-anchor="middle" fill="#f6df94" font-family="Georgia,serif" font-weight="900" font-size="11">VIP</text></svg>`
+      },
+      {
+        id: 'baron',
+        name: 'Grand Duke',
+        svg: `<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="#161d19" stroke="#d4af37" stroke-width="2"/><rect x="15" y="11" width="18" height="26" rx="3" stroke="#d4af37" stroke-width="2" fill="#0b0f0d"/><text x="24" y="28" text-anchor="middle" fill="#f6df94" font-family="Georgia,serif" font-weight="900" font-size="13">K♦</text></svg>`
+      }
+    ];
+
+    function getAvatarMarkup(id) {
+      return (CASINO_AVATARS.find(a => a.id === id) || CASINO_AVATARS[0]).svg;
+    }
+
+    const AppStore = {
+      accounts: {},
+      loggedInEmail: null,
+      guestProfile: {
+        username: 'Pemain 1',
+        avatar: 'helena',
+        chips: 1000,
+        stats: { played: 0, wins: 0 },
+        chipHistory: [{ label: 'Modal Awal Meja', delta: 1000, balance: 1000 }],
+        matchHistory: []
+      },
+      settings: {
+        sound: true,
+        animSpeed: 'normal',
+        feltTheme: 'emerald',
+        firebaseConfigJson: ''
+      }
+    };
+
+    function getActiveUser() {
+      if (AppStore.loggedInEmail && AppStore.accounts[AppStore.loggedInEmail]) {
+        return AppStore.accounts[AppStore.loggedInEmail];
+      }
+      return AppStore.guestProfile;
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.accounts) AppStore.accounts = parsed.accounts;
+        if (parsed.loggedInEmail) AppStore.loggedInEmail = parsed.loggedInEmail;
+        if (parsed.guestProfile) AppStore.guestProfile = { ...AppStore.guestProfile, ...parsed.guestProfile };
+        if (parsed.settings) AppStore.settings = { ...AppStore.settings, ...parsed.settings };
+      } catch (e) {
+        console.warn('Store load fallback:', e);
+      }
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(AppStore));
+      } catch (e) {
+        console.warn('Store save fallback:', e);
+      }
+    }
+
+    function recordChipLedger(reason, delta) {
+      const user = getActiveUser();
+      user.chips = Math.max(0, user.chips + delta);
+      user.chipHistory.unshift({
+        label: reason,
+        delta,
+        balance: user.chips
+      });
+      if (user.chipHistory.length > 25) user.chipHistory.pop();
+      saveStore();
+      refreshGlobalUI();
+    }
+
+    function recordMatchOutcome(gameLabel, modeLabel, won, chipDelta, detailText) {
+      const user = getActiveUser();
+      user.stats.played += 1;
+      if (won) user.stats.wins += 1;
+      user.matchHistory.unshift({
+        game: gameLabel,
+        mode: modeLabel,
+        won,
+        chipDelta,
+        detail: detailText
+      });
+      if (user.matchHistory.length > 25) user.matchHistory.pop();
+      saveStore();
+      refreshGlobalUI();
+    }
+
+    /* =======================================================================
+     * 3. NAVIGATION, AUTHENTICATION & UI HELPERS
+     * ======================================================================= */
+    let activeTableEngine = null; // 'texas' | 'capsa' | null
+
+    window.navigate = function(viewName) {
+      document.querySelectorAll('.app-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isMatch = btn.dataset.nav === viewName;
+        if (btn.classList.contains('text-xs')) {
+          btn.className = isMatch
+            ? 'nav-link px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-gold-300 bg-gold-500/15 border border-gold-500/35 transition'
+            : 'nav-link px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-gold-300 transition';
+        } else {
+          btn.className = isMatch
+            ? 'nav-link px-2.5 py-1 rounded-md font-bold text-gold-300'
+            : 'nav-link px-2.5 py-1 rounded-md font-bold text-gray-300';
+        }
+      });
+
+      if (viewName === 'lobby') renderPublicRoomsList();
+      if (viewName === 'profile') refreshGlobalUI();
+      if (viewName === 'settings') refreshSettingsUI();
+    };
+
+    function refreshGlobalUI() {
+      const user = getActiveUser();
+      document.getElementById('nav-chip-balance').textContent = user.chips.toLocaleString('id-ID');
+
+      const authBtn = document.getElementById('nav-auth-btn');
+      const logoutBtn = document.getElementById('btn-profile-logout');
+      const accBadge = document.getElementById('profile-account-badge');
+
+      if (AppStore.loggedInEmail && AppStore.accounts[AppStore.loggedInEmail]) {
+        authBtn.textContent = user.username;
+        logoutBtn.classList.remove('hidden');
+        accBadge.textContent = `Member • ${AppStore.loggedInEmail}`;
+      } else {
+        authBtn.textContent = 'Login / Register';
+        logoutBtn.classList.add('hidden');
+        accBadge.textContent = 'Akun Tamu (Lokal)';
+      }
+
+      // Profile View Sync
+      document.getElementById('profile-avatar-box').innerHTML = getAvatarMarkup(user.avatar);
+      document.getElementById('profile-username-input').value = user.username;
+      document.getElementById('profile-chip-total').textContent = `${user.chips.toLocaleString('id-ID')} Chip`;
+
+      const played = user.stats.played || 0;
+      const wins = user.stats.wins || 0;
+      const winRate = played > 0 ? Math.round((wins / played) * 100) : 0;
+      document.getElementById('prof-stat-played').textContent = played;
+      document.getElementById('prof-stat-wins').textContent = wins;
+      document.getElementById('prof-stat-winrate').textContent = `${winRate}%`;
+
+      // Avatar Picker Grid
+      document.getElementById('profile-avatar-options').innerHTML = CASINO_AVATARS.map(av => {
+        const active = av.id === user.avatar;
+        return `
+          <button type="button" onclick="pickUserAvatar('${av.id}')" class="p-2.5 rounded-xl border ${active ? 'border-gold-400 bg-gold-500/20' : 'border-gold-500/20 bg-obsidian-950'} flex flex-col items-center gap-1 transition">
+            <div class="w-10 h-10">${av.svg}</div>
+            <span class="text-[10px] font-bold ${active ? 'text-gold-300' : 'text-gray-400'}">${av.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Chip Transaction Ledger
+      const chipHistEl = document.getElementById('profile-chip-history');
+      if (user.chipHistory && user.chipHistory.length > 0) {
+        chipHistEl.innerHTML = user.chipHistory.map(item => `
+          <div class="flex items-center justify-between py-1.5 border-b border-gold-500/10">
+            <span class="text-gray-300 truncate pr-2">${escapeHTML(item.label)}</span>
+            <span class="font-mono font-bold shrink-0 ${item.delta >= 0 ? 'text-emerald-400' : 'text-red-400'}">
+              ${item.delta >= 0 ? '+' : ''}${item.delta}
+            </span>
+          </div>
+        `).join('');
+      }
+
+      // Match History
+      const matchHistEl = document.getElementById('profile-match-history');
+      if (user.matchHistory && user.matchHistory.length > 0) {
+        matchHistEl.innerHTML = user.matchHistory.map(m => `
+          <div class="py-1.5 border-b border-gold-500/10">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-gold-300">${escapeHTML(m.game)} • ${escapeHTML(m.mode)}</span>
+              <span class="font-bold ${m.won ? 'text-emerald-400' : 'text-gray-400'}">${m.won ? 'MENANG' : 'KALAH'}</span>
+            </div>
+            <div class="text-[11px] text-gray-400">${escapeHTML(m.detail)}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    window.pickUserAvatar = function(avatarId) {
+      getActiveUser().avatar = avatarId;
+      saveStore();
+      refreshGlobalUI();
+    };
+
+    window.saveProfileNameAndAvatar = function() {
+      const nameVal = document.getElementById('profile-username-input').value.trim();
+      if (nameVal) {
+        getActiveUser().username = nameVal;
+        saveStore();
+        refreshGlobalUI();
+        showToast('Profil pemain berhasil diperbarui!', 'success');
+      }
+    };
+
+    window.grantPracticeChips = function() {
+      recordChipLedger('Bonus +1.000 Chip Latihan', 1000);
+      if (activeTableEngine === 'texas' && texasState) {
+        const mySeat = texasState.mode === 'online' ? onlineLobbyState.mySeat : 0;
+        if (texasState.players[mySeat]) texasState.players[mySeat].chips += 1000;
+        renderTexasTable();
+      } else if (activeTableEngine === 'capsa' && capsaState) {
+        const mySeat = capsaState.mode === 'online' ? onlineLobbyState.mySeat : 0;
+        if (capsaState.players[mySeat]) capsaState.players[mySeat].chips += 1000;
+        renderCapsaTable();
+      }
+      SoundFX.chipBet();
+      showToast('+1.000 Chip Latihan ditambahkan!', 'success');
+    };
+
+    /* Auth Modal Logic */
+    let currentAuthMode = 'login';
+
+    window.openAuthModal = function(mode = 'login') {
+      switchAuthTab(mode);
+      document.getElementById('modal-auth').classList.remove('hidden');
+    };
+
+    window.closeAuthModal = function() {
+      document.getElementById('modal-auth').classList.add('hidden');
+    };
+
+    window.switchAuthTab = function(mode) {
+      currentAuthMode = mode;
+      const loginTab = document.getElementById('tab-auth-login');
+      const regTab = document.getElementById('tab-auth-register');
+      const userField = document.getElementById('auth-username-field');
+      const heading = document.getElementById('auth-modal-heading');
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      if (mode === 'register') {
+        regTab.className = 'py-2 rounded-xl bg-gold-500/20 border border-gold-400 text-gold-300 font-bold text-xs uppercase';
+        loginTab.className = 'py-2 rounded-xl bg-obsidian-950 border border-gold-500/25 text-gray-400 font-bold text-xs uppercase';
+        userField.classList.remove('hidden');
+        heading.textContent = 'Daftar Akun Baru';
+        submitBtn.textContent = 'DAFTAR & DAPAT 1.000 CHIP';
+      } else {
+        loginTab.className = 'py-2 rounded-xl bg-gold-500/20 border border-gold-400 text-gold-300 font-bold text-xs uppercase';
+        regTab.className = 'py-2 rounded-xl bg-obsidian-950 border border-gold-500/25 text-gray-400 font-bold text-xs uppercase';
+        userField.classList.add('hidden');
+        heading.textContent = 'Login Akun Pemain';
+        submitBtn.textContent = 'MASUK KE MEJA';
+      }
+    };
+
+    window.handleAuthSubmit = function(ev) {
+      ev.preventDefault();
+      const email = document.getElementById('auth-input-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-input-password').value;
+      const username = document.getElementById('auth-input-username').value.trim();
+
+      if (currentAuthMode === 'register') {
+        if (!username) {
+          showToast('Masukkan username unik Anda.', 'error');
+          return;
+        }
+        if (AppStore.accounts[email]) {
+          showToast('Email ini sudah terdaftar. Silakan Login.', 'error');
+          return;
+        }
+        const duplicateName = Object.values(AppStore.accounts).some(
+          acc => acc.username.toLowerCase() === username.toLowerCase()
+        );
+        if (duplicateName) {
+          showToast('Username sudah digunakan pemain lain.', 'error');
+          return;
+        }
+
+        AppStore.accounts[email] = {
+          email,
+          password,
+          username,
+          avatar: 'helena',
+          chips: 1000,
+          stats: { played: 0, wins: 0 },
+          chipHistory: [{ label: 'Bonus Registrasi Akun', delta: 1000, balance: 1000 }],
+          matchHistory: []
+        };
+        AppStore.loggedInEmail = email;
+        saveStore();
+        refreshGlobalUI();
+        closeAuthModal();
+        showToast(`Selamat datang, ${username}! Anda menerima 1.000 Chip Virtual.`, 'success');
+      } else {
+        const account = AppStore.accounts[email];
+        if (!account || account.password !== password) {
+          showToast('Email atau password tidak sesuai.', 'error');
+          return;
+        }
+        AppStore.loggedInEmail = email;
+        saveStore();
+        refreshGlobalUI();
+        closeAuthModal();
+        showToast(`Selamat datang kembali, ${account.username}!`, 'success');
+      }
+    };
+
+    window.logoutCurrentUser = function() {
+      AppStore.loggedInEmail = null;
+      saveStore();
+      refreshGlobalUI();
+      showToast('Anda telah keluar dari akun.', 'info');
+    };
+
+    /* Settings Logic */
+    function refreshSettingsUI() {
+      SoundFX.enabled = AppStore.settings.sound;
+      const btnSound = document.getElementById('btn-setting-sound');
+      btnSound.className = AppStore.settings.sound
+        ? 'w-14 h-8 rounded-full bg-gold-500 p-1 flex items-center justify-end transition'
+        : 'w-14 h-8 rounded-full bg-obsidian-700 p-1 flex items-center justify-start transition';
+
+      const mult = AppStore.settings.animSpeed === 'fast' ? '0.5' : AppStore.settings.animSpeed === 'off' ? '0.01' : '1';
+      document.documentElement.style.setProperty('--anim-mult', mult);
+
+      ['normal', 'fast', 'off'].forEach(sp => {
+        const el = document.getElementById(`set-anim-${sp}`);
+        if (!el) return;
+        el.className = AppStore.settings.animSpeed === sp
+          ? 'py-2.5 rounded-xl border border-gold-400 bg-gold-500/20 text-gold-300 text-xs font-bold'
+          : 'py-2.5 rounded-xl border border-gold-500/25 bg-obsidian-950 text-gray-300 text-xs font-bold';
+      });
+
+      const palettes = {
+        emerald: { c: '#115834', m: '#0b3f25', e: '#052012' },
+        forest: { c: '#1b6339', m: '#154c2c', e: '#082313' },
+        obsidian: { c: '#1f2b25', m: '#141c18', e: '#080b0a' }
+      };
+      const pal = palettes[AppStore.settings.feltTheme] || palettes.emerald;
+      document.documentElement.style.setProperty('--felt-core', pal.c);
+      document.documentElement.style.setProperty('--felt-mid', pal.m);
+      document.documentElement.style.setProperty('--felt-edge', pal.e);
+
+      ['emerald', 'forest', 'obsidian'].forEach(th => {
+        const el = document.getElementById(`set-felt-${th}`);
+        if (!el) return;
+        el.className = AppStore.settings.feltTheme === th
+          ? 'p-3 rounded-xl border border-gold-400 bg-obsidian-950 flex flex-col items-center gap-1.5'
+          : 'p-3 rounded-xl border border-gold-500/25 bg-obsidian-950 flex flex-col items-center gap-1.5';
+      });
+
+      document.getElementById('settings-firebase-json').value = AppStore.settings.firebaseConfigJson || '';
+    }
+
+    window.toggleSoundFX = function() {
+      AppStore.settings.sound = !AppStore.settings.sound;
+      saveStore();
+      refreshSettingsUI();
+      if (AppStore.settings.sound) SoundFX.chipBet();
+    };
+
+    window.updateAnimSpeed = function(speed) {
+      AppStore.settings.animSpeed = speed;
+      saveStore();
+      refreshSettingsUI();
+    };
+
+    window.updateFeltPalette = function(theme) {
+      AppStore.settings.feltTheme = theme;
+      saveStore();
+      refreshSettingsUI();
+    };
+
+    window.saveFirebaseConfigJson = function() {
+      const raw = document.getElementById('settings-firebase-json').value.trim();
+      if (!raw) {
+        AppStore.settings.firebaseConfigJson = '';
+        saveStore();
+        showToast('Konfigurasi Firebase dikosongkan (Mode Multi-Tab Lokal aktif).', 'info');
+        return;
+      }
+      try {
+        JSON.parse(raw);
+        AppStore.settings.firebaseConfigJson = raw;
+        saveStore();
+        showToast('Konfigurasi Firebase valid dan tersimpan di browser!', 'success');
+      } catch {
+        showToast('Format JSON tidak valid. Pastikan tanda kutip sesuai standar JSON.', 'error');
+      }
+    };
+
+    window.resetAllApplicationData = function() {
+      openConfirmDialog('Reset Semua Data?', 'Saldo chip akan kembali ke 1.000 dan seluruh riwayat akan dihapus.', ok => {
+        if (!ok) return;
+        localStorage.removeItem(STORE_KEY);
+        localStorage.removeItem(ROOMS_KEY);
+        location.reload();
+      });
+    };
+
+    /* =======================================================================
+     * 4. GAME MODES & MULTIPLAYER LOBBY CONTROLLER
+     * ======================================================================= */
+    let chosenVariant = 'texas'; // 'texas' | 'capsa'
+    let setupBotCount = 3;
+    let setupLocalCount = 4;
+    let setupLocalNames = ['Pemain 1', 'Pemain 2', 'Pemain 3', 'Pemain 4'];
+    let roomVisibility = 'public';
+
+    let onlineLobbyState = {
+      roomCode: null,
+      isHost: false,
+      mySeat: 0,
+      room: null
+    };
+
+    window.chooseGameVariant = function(variant) {
+      chosenVariant = variant;
+      const txCard = document.getElementById('card-select-texas');
+      const cpCard = document.getElementById('card-select-capsa');
+      const txBadge = document.getElementById('badge-selected-texas');
+      const cpBadge = document.getElementById('badge-selected-capsa');
+      const pill = document.getElementById('active-variant-pill');
+
+      if (variant === 'texas') {
+        txCard.className = 'casino-panel rounded-2xl p-5 sm:p-6 cursor-pointer border-2 border-gold-400 bg-gold-500/10 transition-all';
+        cpCard.className = 'casino-panel rounded-2xl p-5 sm:p-6 cursor-pointer border border-gold-500/25 hover:border-gold-400/70 transition-all';
+        txBadge.classList.remove('hidden');
+        cpBadge.classList.add('hidden');
+        pill.textContent = 'Permainan Aktif: Texas Hold’em Poker';
+      } else {
+        cpCard.className = 'casino-panel rounded-2xl p-5 sm:p-6 cursor-pointer border-2 border-gold-400 bg-gold-500/10 transition-all';
+        txCard.className = 'casino-panel rounded-2xl p-5 sm:p-6 cursor-pointer border border-gold-500/25 hover:border-gold-400/70 transition-all';
+        cpBadge.classList.remove('hidden');
+        txBadge.classList.add('hidden');
+        pill.textContent = 'Permainan Aktif: Capsa Banting (Big Two)';
+      }
+      document.getElementById('mode-setup-drawer').classList.add('hidden');
+      SoundFX.cardFlip();
+    };
+
+    window.launchModeSetup = function(mode) {
+      if (mode === 'online') {
+        document.getElementById('lobby-create-variant').value = chosenVariant;
+        navigate('lobby');
+        return;
+      }
+
+      const drawer = document.getElementById('mode-setup-drawer');
+      const botFields = document.getElementById('setup-bot-fields');
+      const localFields = document.getElementById('setup-local-fields');
+      drawer.classList.remove('hidden');
+      botFields.classList.add('hidden');
+      localFields.classList.add('hidden');
+
+      const variantTitle = chosenVariant === 'capsa' ? 'Capsa Banting' : 'Texas Hold’em';
+
+      if (mode === 'bot') {
+        document.getElementById('setup-drawer-title').textContent = `${variantTitle} — Player vs Bot`;
+        botFields.classList.remove('hidden');
+        if (chosenVariant === 'capsa') {
+          document.getElementById('setup-bot-count-row').classList.add('hidden');
+          document.getElementById('setup-capsa-bot-note').classList.remove('hidden');
+        } else {
+          document.getElementById('setup-bot-count-row').classList.remove('hidden');
+          document.getElementById('setup-capsa-bot-note').classList.add('hidden');
+          setBotCountOption(setupBotCount);
+        }
+      } else if (mode === 'local') {
+        document.getElementById('setup-drawer-title').textContent = `${variantTitle} — Local Multiplayer`;
+        localFields.classList.remove('hidden');
+        setupLocalNames[0] = getActiveUser().username;
+        if (chosenVariant === 'capsa') {
+          document.getElementById('setup-local-count-row').classList.add('hidden');
+          document.getElementById('setup-capsa-local-note').classList.remove('hidden');
+          setLocalCountOption(4);
+        } else {
+          document.getElementById('setup-local-count-row').classList.remove('hidden');
+          document.getElementById('setup-capsa-local-note').classList.add('hidden');
+          setLocalCountOption(setupLocalCount);
+        }
+      }
+      drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    window.setBotCountOption = function(cnt) {
+      setupBotCount = cnt;
+      document.querySelectorAll('.bcount-btn').forEach(b => {
+        const active = Number(b.dataset.bcount) === cnt;
+        b.className = active
+          ? 'bcount-btn py-2.5 rounded-xl border border-gold-400 bg-gold-500/20 text-gold-300 text-xs sm:text-sm font-bold'
+          : 'bcount-btn py-2.5 rounded-xl border border-gold-500/30 bg-obsidian-850 text-gray-300 text-xs sm:text-sm font-bold';
+      });
+    };
+
+    window.setLocalCountOption = function(cnt) {
+      setupLocalCount = cnt;
+      document.querySelectorAll('.lcount-btn').forEach(b => {
+        const active = Number(b.dataset.lcount) === cnt;
+        b.className = active
+          ? 'lcount-btn py-2 rounded-xl border border-gold-400 bg-gold-500/20 text-gold-300 text-xs font-bold'
+          : 'lcount-btn py-2 rounded-xl border border-gold-500/30 bg-obsidian-850 text-gray-300 text-xs font-bold';
+      });
+
+      const posNames = ['Bawah (P1)', 'Kiri (P2)', 'Atas (P3)', 'Kanan (P4)'];
+      const grid = document.getElementById('setup-local-names-grid');
+      grid.innerHTML = '';
+      for (let i = 0; i < cnt; i++) {
+        grid.innerHTML += `
+          <div class="bg-obsidian-950 border border-gold-500/25 rounded-xl p-2.5">
+            <span class="text-[10px] font-bold uppercase text-gold-400 block mb-1">Kursi ${posNames[i]}</span>
+            <input type="text" maxlength="15" value="${escapeHTML(setupLocalNames[i])}" onchange="setupLocalNames[${i}] = this.value.trim() || 'Pemain ${i + 1}'" class="w-full px-2.5 py-1.5 rounded-lg bg-obsidian-850 border border-gold-500/30 text-xs font-bold text-white focus:outline-none" />
+          </div>
+        `;
+      }
+    };
+
+    window.confirmStartBotMatch = function() {
+      const user = getActiveUser();
+      const botPool = [
+        { name: 'Lady Vesper', avatar: 'heart' },
+        { name: 'Duke Sterling', avatar: 'baron' },
+        { name: 'Baron Spade', avatar: 'spade' }
+      ];
+      const userChips = Math.max(200, user.chips);
+
+      if (chosenVariant === 'capsa') {
+        const seats = [
+          { seat: 0, name: user.username, avatar: user.avatar, isBot: false, chips: userChips },
+          { seat: 1, name: botPool[0].name, avatar: botPool[0].avatar, isBot: true, chips: 1000 },
+          { seat: 2, name: botPool[1].name, avatar: botPool[1].avatar, isBot: true, chips: 1000 },
+          { seat: 3, name: botPool[2].name, avatar: botPool[2].avatar, isBot: true, chips: 1000 }
+        ];
+        initCapsaMatch('bot', seats);
+      } else {
+        const seats = [
+          { seat: 0, name: user.username, avatar: user.avatar, isBot: false, chips: userChips },
+          null, null, null
+        ];
+        if (setupBotCount === 1) {
+          seats[2] = { seat: 2, name: botPool[0].name, avatar: botPool[0].avatar, isBot: true, chips: 1000 };
+        } else if (setupBotCount === 2) {
+          seats[1] = { seat: 1, name: botPool[0].name, avatar: botPool[0].avatar, isBot: true, chips: 1000 };
+          seats[3] = { seat: 3, name: botPool[1].name, avatar: botPool[1].avatar, isBot: true, chips: 1000 };
+        } else {
+          seats[1] = { seat: 1, name: botPool[0].name, avatar: botPool[0].avatar, isBot: true, chips: 1000 };
+          seats[2] = { seat: 2, name: botPool[1].name, avatar: botPool[1].avatar, isBot: true, chips: 1000 };
+          seats[3] = { seat: 3, name: botPool[2].name, avatar: botPool[2].avatar, isBot: true, chips: 1000 };
+        }
+        initTexasMatch('bot', seats);
+      }
+    };
+
+    window.confirmStartLocalMatch = function() {
+      const avatars = ['helena', 'heart', 'spade', 'diamond'];
+      if (chosenVariant === 'capsa') {
+        const seats = [0, 1, 2, 3].map(i => ({
+          seat: i,
+          name: setupLocalNames[i] || `Pemain ${i + 1}`,
+          avatar: avatars[i],
+          isBot: false,
+          chips: i === 0 ? Math.max(200, getActiveUser().chips) : 1000
+        }));
+        initCapsaMatch('local', seats);
+      } else {
+        const seats = [null, null, null, null];
+        const mapByCount = {
+          2: [0, 2],
+          3: [0, 1, 3],
+          4: [0, 1, 2, 3]
+        };
+        const chosenIndices = mapByCount[setupLocalCount] || [0, 1, 2, 3];
+        chosenIndices.forEach((seatIdx, idx) => {
+          seats[seatIdx] = {
+            seat: seatIdx,
+            name: setupLocalNames[idx] || `Pemain ${idx + 1}`,
+            avatar: avatars[seatIdx],
+            isBot: false,
+            chips: seatIdx === 0 ? Math.max(200, getActiveUser().chips) : 1000
+          };
+        });
+        initTexasMatch('local', seats);
+      }
+    };
+
+    /* Online Lobby & Multi-Tab Synchronization */
+    function readRoomsRegistry() {
+      try {
+        return JSON.parse(localStorage.getItem(ROOMS_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function writeRoomToRegistry(roomObj) {
+      const all = readRoomsRegistry();
+      all[roomObj.code] = roomObj;
+      localStorage.setItem(ROOMS_KEY, JSON.stringify(all));
+      if (tabSyncChannel) {
+        tabSyncChannel.postMessage({ type: 'SYNC_ROOM', room: roomObj });
+      }
+    }
+
+    window.setRoomVisibility = function(vis) {
+      roomVisibility = vis;
+      document.getElementById('vis-btn-public').className = vis === 'public'
+        ? 'py-2 rounded-xl border border-gold-400 bg-gold-500/20 text-gold-300 text-xs font-bold'
+        : 'py-2 rounded-xl border border-gold-500/25 bg-obsidian-950 text-gray-300 text-xs font-bold';
+      document.getElementById('vis-btn-private').className = vis === 'private'
+        ? 'py-2 rounded-xl border border-gold-400 bg-gold-500/20 text-gold-300 text-xs font-bold'
+        : 'py-2 rounded-xl border border-gold-500/25 bg-obsidian-950 text-gray-300 text-xs font-bold';
+    };
+
+    function createUniqueRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
+    }
+
+    window.createMultiplayerRoom = function() {
+      const variant = document.getElementById('lobby-create-variant').value;
+      const user = getActiveUser();
+      const code = createUniqueRoomCode();
+
+      const roomObj = {
+        code,
+        variant,
+        visibility: roomVisibility,
+        hostUid: CLIENT_UID,
+        hostName: user.username,
+        status: 'waiting',
+        slots: [
+          { seat: 0, occupied: true, uid: CLIENT_UID, name: user.username, avatar: user.avatar, ready: true, isBot: false },
+          { seat: 1, occupied: false },
+          { seat: 2, occupied: false },
+          { seat: 3, occupied: false }
+        ],
+        matchState: null,
+        updatedAt: Date.now()
+      };
+
+      writeRoomToRegistry(roomObj);
+      onlineLobbyState = { roomCode: code, isHost: true, mySeat: 0, room: roomObj };
+      renderActiveLobbyRoom(roomObj);
+      showToast(`Room ${code} berhasil dibuat!`, 'success');
+    };
+
+    window.joinRoomByCode = function(explicitCode = null) {
+      const code = (explicitCode || document.getElementById('input-join-code').value).trim().toUpperCase();
+      if (code.length !== 6) {
+        showToast('Masukkan 6 karakter kode room yang valid.', 'error');
+        return;
+      }
+      const rooms = readRoomsRegistry();
+      const room = rooms[code];
+      if (!room) {
+        showToast('Room tidak ditemukan. Pastikan kode benar atau buka tab di browser yang sama.', 'error');
+        return;
+      }
+      if (room.status !== 'waiting') {
+        showToast('Permainan di room ini sudah berlangsung.', 'error');
+        return;
+      }
+
+      let seatIdx = room.slots.findIndex(s => s.occupied && s.uid === CLIENT_UID);
+      if (seatIdx === -1) {
+        seatIdx = room.slots.findIndex(s => !s.occupied);
+        if (seatIdx === -1) {
+          showToast('Room sudah penuh (maksimal 4 pemain)!', 'error');
+          return;
+        }
+        const user = getActiveUser();
+        room.slots[seatIdx] = {
+          seat: seatIdx,
+          occupied: true,
+          uid: CLIENT_UID,
+          name: user.username,
+          avatar: user.avatar,
+          ready: true,
+          isBot: false
+        };
+        room.updatedAt = Date.now();
+        writeRoomToRegistry(room);
+      }
+
+      onlineLobbyState = {
+        roomCode: code,
+        isHost: room.hostUid === CLIENT_UID,
+        mySeat: seatIdx,
+        room
+      };
+      renderActiveLobbyRoom(room);
+      showToast(`Bergabung ke Room ${code}!`, 'success');
+    };
+
+    window.renderPublicRoomsList = function() {
+      const rooms = Object.values(readRoomsRegistry()).filter(r => r.visibility === 'public' && r.status === 'waiting');
+      const container = document.getElementById('public-rooms-container');
+      if (rooms.length === 0) {
+        container.innerHTML = `<p class="text-xs text-gray-500 text-center py-8">Belum ada Room Publik aktif. Klik "Buat Room Baru" untuk memulai meja.</p>`;
+        return;
+      }
+      container.innerHTML = rooms.map(r => {
+        const count = r.slots.filter(s => s.occupied).length;
+        const label = r.variant === 'capsa' ? 'Capsa Banting' : 'Texas Hold’em';
+        return `
+          <div class="bg-obsidian-950 border border-gold-500/25 rounded-xl p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-black text-sm text-gold-300">${r.code}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-bold">${label}</span>
+              </div>
+              <span class="text-[11px] text-gray-400">Host: ${escapeHTML(r.hostName)} • ${count}/4 Pemain</span>
+            </div>
+            <button onclick="joinRoomByCode('${r.code}')" ${count >= 4 ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-xs font-bold text-white disabled:opacity-40">
+              ${count >= 4 ? 'Penuh' : 'Gabung'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    };
+
+    function renderActiveLobbyRoom(room) {
+      document.getElementById('lobby-browser-section').classList.add('hidden');
+      document.getElementById('lobby-active-room-section').classList.remove('hidden');
+
+      document.getElementById('room-badge-variant').textContent = room.variant === 'capsa' ? 'Capsa Banting (Big Two)' : 'Texas Hold’em Poker';
+      document.getElementById('room-badge-vis').textContent = room.visibility === 'public' ? 'Room Publik' : 'Room Privat';
+      document.getElementById('room-host-name').textContent = room.hostName;
+      document.getElementById('room-code-text').textContent = room.code;
+
+      const posNames = ['Kursi 1 (Bawah)', 'Kursi 2 (Kiri)', 'Kursi 3 (Atas)', 'Kursi 4 (Kanan)'];
+      const grid = document.getElementById('lobby-four-slots-grid');
+      grid.innerHTML = room.slots.map((slot, idx) => {
+        if (!slot.occupied) {
+          return `
+            <div class="bg-obsidian-950/50 border border-dashed border-gray-700 rounded-xl p-3.5 flex items-center gap-3 opacity-70">
+              <div class="w-10 h-10 rounded-full border border-dashed border-gray-600 flex items-center justify-center text-gray-500 text-xs">+</div>
+              <div>
+                <span class="text-xs font-bold text-gray-400 block">Menunggu Pemain...</span>
+                <span class="text-[11px] text-gray-500">${posNames[idx]}</span>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="bg-obsidian-950 border border-gold-500/40 rounded-xl p-3.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 shrink-0">${getAvatarMarkup(slot.avatar)}</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-bold text-xs sm:text-sm text-white truncate">${escapeHTML(slot.name)}</span>
+                  ${idx === 0 ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-gold-500/20 text-gold-300 font-bold">HOST</span>' : ''}
+                  ${slot.isBot ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 font-bold">BOT</span>' : ''}
+                </div>
+                <span class="text-[11px] text-gray-400">${posNames[idx]} • Online</span>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase ${slot.ready ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40' : 'bg-amber-950 text-amber-300 border border-amber-500/40'}">
+              ${slot.ready ? 'READY' : 'WAIT'}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      const occupied = room.slots.filter(s => s.occupied);
+      const minRequired = room.variant === 'capsa' ? 4 : 2;
+      const allReady = occupied.every(s => s.ready);
+
+      if (onlineLobbyState.isHost) {
+        document.getElementById('lobby-host-action-bar').classList.remove('hidden');
+        document.getElementById('lobby-guest-waiting-banner').classList.add('hidden');
+        const startBtn = document.getElementById('btn-host-start-match');
+        startBtn.disabled = occupied.length < minRequired || !allReady;
+        startBtn.textContent = occupied.length < minRequired
+          ? `BUTUH ${minRequired} PEMAIN`
+          : 'START GAME';
+      } else {
+        document.getElementById('lobby-host-action-bar').classList.add('hidden');
+        document.getElementById('lobby-guest-waiting-banner').classList.remove('hidden');
+      }
+    }
+
+    window.copyActiveRoomCode = function() {
+      if (!onlineLobbyState.roomCode) return;
+      const ta = document.createElement('textarea');
+      ta.value = onlineLobbyState.roomCode;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(`Kode Room ${onlineLobbyState.roomCode} disalin ke clipboard!`, 'success');
+    };
+
+    window.toggleMyReadyStatus = function() {
+      if (!onlineLobbyState.room) return;
+      const slot = onlineLobbyState.room.slots[onlineLobbyState.mySeat];
+      if (!slot) return;
+      slot.ready = !slot.ready;
+      onlineLobbyState.room.updatedAt = Date.now();
+      writeRoomToRegistry(onlineLobbyState.room);
+      renderActiveLobbyRoom(onlineLobbyState.room);
+    };
+
+    window.addBotsToEmptyRoomSlots = function() {
+      if (!onlineLobbyState.isHost || !onlineLobbyState.room) return;
+      const bots = [
+        { name: 'Lady Vesper', avatar: 'heart' },
+        { name: 'Duke Sterling', avatar: 'baron' },
+        { name: 'Baron Spade', avatar: 'spade' },
+        { name: 'Ace Helena', avatar: 'vip' }
+      ];
+      onlineLobbyState.room.slots = onlineLobbyState.room.slots.map((s, idx) => {
+        if (s.occupied) return s;
+        return {
+          seat: idx,
+          occupied: true,
+          uid: `bot_${idx}`,
+          name: bots[idx].name,
+          avatar: bots[idx].avatar,
+          ready: true,
+          isBot: true
+        };
+      });
+      onlineLobbyState.room.updatedAt = Date.now();
+      writeRoomToRegistry(onlineLobbyState.room);
+      renderActiveLobbyRoom(onlineLobbyState.room);
+    };
+
+    window.leaveActiveRoom = function() {
+      onlineLobbyState = { roomCode: null, isHost: false, mySeat: 0, room: null };
+      document.getElementById('lobby-active-room-section').classList.add('hidden');
+      document.getElementById('lobby-browser-section').classList.remove('hidden');
+      renderPublicRoomsList();
+    };
+
+    window.hostStartMultiplayerMatch = function() {
+      if (!onlineLobbyState.isHost || !onlineLobbyState.room) return;
+      const room = onlineLobbyState.room;
+      const seats = room.slots.map((s, idx) => {
+        if (!s.occupied) return null;
+        return {
+          seat: idx,
+          name: s.name,
+          avatar: s.avatar,
+          isBot: Boolean(s.isBot),
+          uid: s.uid,
+          chips: idx === onlineLobbyState.mySeat ? Math.max(200, getActiveUser().chips) : 1000
+        };
+      });
+
+      room.status = 'playing';
+      if (room.variant === 'capsa') {
+        initCapsaMatch('online', seats, false);
+        room.matchState = capsaState;
+      } else {
+        initTexasMatch('online', seats, false);
+        room.matchState = texasState;
+      }
+      room.updatedAt = Date.now();
+      writeRoomToRegistry(room);
+    };
+
+    function handleRoomRealtimeMessage(room) {
+      if (!room || room.code !== onlineLobbyState.roomCode) return;
+      onlineLobbyState.room = room;
+      if (room.status === 'waiting') {
+        renderActiveLobbyRoom(room);
+      } else if (room.status === 'playing' && room.matchState) {
+        if (room.variant === 'capsa') {
+          capsaState = room.matchState;
+          activeTableEngine = 'capsa';
+          showActiveTableNav(true);
+          navigate('table');
+          renderCapsaTable();
+          triggerCapsaBotIfNeeded();
+        } else {
+          texasState = room.matchState;
+          activeTableEngine = 'texas';
+          showActiveTableNav(true);
+          navigate('table');
+          renderTexasTable();
+          triggerTexasBotIfNeeded();
+        }
+      }
+    }
+
+    if (tabSyncChannel) {
+      tabSyncChannel.onmessage = e => {
+        if (e.data && e.data.type === 'SYNC_ROOM') handleRoomRealtimeMessage(e.data.room);
+      };
+    }
+    window.addEventListener('storage', e => {
+      if (e.key === ROOMS_KEY && onlineLobbyState.roomCode) {
+        const rooms = readRoomsRegistry();
+        if (rooms[onlineLobbyState.roomCode]) handleRoomRealtimeMessage(rooms[onlineLobbyState.roomCode]);
+      }
+    });
+
+    /* =======================================================================
+     * 5. SHARED DECK, CARD RENDERING & ACTION LOG HELPERS
+     * ======================================================================= */
+    const CARD_SUITS = [
+      { code: 'D', symbol: '♦', red: true, capsaOrder: 0 },
+      { code: 'C', symbol: '♣', red: false, capsaOrder: 1 },
+      { code: 'H', symbol: '♥', red: true, capsaOrder: 2 },
+      { code: 'S', symbol: '♠', red: false, capsaOrder: 3 }
+    ];
+
+    const TEXAS_RANK_TEXT = {
+      2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8', 9: '9', 10: '10',
+      11: 'J', 12: 'Q', 13: 'K', 14: 'A'
+    };
+
+    const CAPSA_RANK_TEXT = {
+      3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8', 9: '9', 10: '10',
+      11: 'J', 12: 'Q', 13: 'K', 14: 'A', 15: '2'
+    };
+
+    function renderCardElement(card, faceUp, rankMap, sizeClass = 'w-11 h-16 sm:w-14 sm:h-20', extraClass = '', onClickAttr = '') {
+      if (!faceUp || !card) {
+        return `<div class="${sizeClass} rounded-lg card-back-gold shadow-md shrink-0 ${extraClass}"></div>`;
+      }
+      const suitObj = CARD_SUITS.find(s => s.code === card.suit) || CARD_SUITS[0];
+      const textColor = suitObj.red ? 'text-red-700' : 'text-gray-900';
+      const rankLabel = rankMap[card.rank];
+
+      return `
+        <div ${onClickAttr} class="playing-card ${sizeClass} ${extraClass} p-1 sm:p-1.5 flex flex-col justify-between shrink-0">
+          <div class="leading-none font-black text-[10px] sm:text-xs ${textColor}">
+            <div>${rankLabel}</div>
+            <div class="text-[9px] sm:text-[11px]">${suitObj.symbol}</div>
+          </div>
+          <div class="text-center text-sm sm:text-xl leading-none ${textColor}">${suitObj.symbol}</div>
+          <div class="leading-none font-black text-[10px] sm:text-xs ${textColor} rotate-180 self-end">
+            <div>${rankLabel}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function appendActionLog(logsArray, actor, text) {
+      logsArray.unshift({ actor, text });
+      if (logsArray.length > 40) logsArray.pop();
+      renderActionLogs(logsArray);
+    }
+
+    function renderActionLogs(logsArray) {
+      const html = logsArray.length === 0
+        ? `<p class="text-gray-500 text-center py-6">Belum ada aksi pada ronde ini.</p>`
+        : logsArray.map(item => `
+            <div class="bg-obsidian-950/90 border border-gold-500/15 rounded-lg px-2.5 py-1.5">
+              <span class="font-bold text-gold-300">${escapeHTML(item.actor)}:</span>
+              <span class="text-gray-300">${escapeHTML(item.text)}</span>
+            </div>
+          `).join('');
+
+      document.getElementById('desktop-action-log-list').innerHTML = html;
+      document.getElementById('mobile-action-log-list').innerHTML = html;
+    }
+
+    window.toggleActionLogDrawer = function() {
+      document.getElementById('modal-action-log').classList.remove('hidden');
+    };
+
+    function showActiveTableNav(visible) {
+      const dBtn = document.getElementById('nav-table-btn');
+      const mBtn = document.getElementById('mobile-nav-table-btn');
+      if (visible) {
+        dBtn.classList.remove('hidden');
+        mBtn.classList.remove('hidden');
+      } else {
+        dBtn.classList.add('hidden');
+        mBtn.classList.add('hidden');
+      }
+    }
+
+    /* =======================================================================
+     * 6. ENGINE A: TEXAS HOLD'EM POKER (7-CARD EVALUATOR, SIDE & SPLIT POT)
+     * ======================================================================= */
+    let texasState = null;
+    let texasBotTimer = null;
+    let texasPrivacyUnlocked = true;
+
+    function createTexasDeck() {
+      const deck = [];
+      for (const s of ['D', 'C', 'H', 'S']) {
+        for (let r = 2; r <= 14; r++) {
+          deck.push({ rank: r, suit: s });
+        }
+      }
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      return deck;
+    }
+
+    function evaluate5CardPokerHand(cards) {
+      const sorted = [...cards].sort((a, b) => b.rank - a.rank);
+      const ranks = sorted.map(c => c.rank);
+      const suits = sorted.map(c => c.suit);
+      const isFlush = suits.every(s => s === suits[0]);
+
+      let isStraight = false;
+      let straightHigh = 0;
+      const uniq = [...new Set(ranks)];
+      if (uniq.length === 5) {
+        if (uniq[0] - uniq[4] === 4) {
+          isStraight = true;
+          straightHigh = uniq[0];
+        } else if (uniq[0] === 14 && uniq[1] === 5 && uniq[2] === 4 && uniq[3] === 3 && uniq[4] === 2) {
+          isStraight = true;
+          straightHigh = 5;
+        }
+      }
+
+      const counts = {};
+      ranks.forEach(r => { counts[r] = (counts[r] || 0) + 1; });
+      const groups = Object.entries(counts)
+        .map(([r, cnt]) => ({ rank: Number(r), cnt }))
+        .sort((a, b) => b.cnt - a.cnt || b.rank - a.rank);
+
+      let category = 0;
+      let name = 'High Card';
+      let tieRanks = ranks;
+
+      if (isFlush && isStraight) {
+        category = straightHigh === 14 ? 9 : 8;
+        name = straightHigh === 14 ? 'Royal Flush' : 'Straight Flush';
+        tieRanks = [straightHigh];
+      } else if (groups[0].cnt === 4) {
+        category = 7;
+        name = 'Four of a Kind';
+        tieRanks = [groups[0].rank, groups[1].rank];
+      } else if (groups[0].cnt === 3 && groups[1].cnt === 2) {
+        category = 6;
+        name = 'Full House';
+        tieRanks = [groups[0].rank, groups[1].rank];
+      } else if (isFlush) {
+        category = 5;
+        name = 'Flush';
+        tieRanks = ranks;
+      } else if (isStraight) {
+        category = 4;
+        name = 'Straight';
+        tieRanks = [straightHigh];
+      } else if (groups[0].cnt === 3) {
+        category = 3;
+        name = 'Three of a Kind';
+        tieRanks = [groups[0].rank, groups[1].rank, groups[2].rank];
+      } else if (groups[0].cnt === 2 && groups[1].cnt === 2) {
+        category = 2;
+        name = 'Two Pair';
+        tieRanks = [groups[0].rank, groups[1].rank, groups[2].rank];
+      } else if (groups[0].cnt === 2) {
+        category = 1;
+        name = 'One Pair';
+        tieRanks = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+      }
+
+      let tieScore = 0;
+      for (let i = 0; i < 5; i++) {
+        tieScore = tieScore * 16 + (tieRanks[i] || 0);
+      }
+      return {
+        category,
+        name,
+        score: category * 10000000 + tieScore,
+        cards: sorted
+      };
+    }
+
+    function evaluateBest7CardHand(cards) {
+      if (cards.length < 5) {
+        const high = [...cards].sort((a, b) => b.rank - a.rank);
+        return {
+          category: 0,
+          name: high.length === 2 && high[0].rank === high[1].rank ? 'One Pair' : 'High Card',
+          score: 0,
+          cards: high
+        };
+      }
+      let best = null;
+      const n = cards.length;
+      for (let a = 0; a < n - 4; a++) {
+        for (let b = a + 1; b < n - 3; b++) {
+          for (let c = b + 1; c < n - 2; c++) {
+            for (let d = c + 1; d < n - 1; d++) {
+              for (let e = d + 1; e < n; e++) {
+                const ev = evaluate5CardPokerHand([cards[a], cards[b], cards[c], cards[d], cards[e]]);
+                if (!best || ev.score > best.score) best = ev;
+              }
+            }
+          }
+        }
+      }
+      return best;
+    }
+
+    function initTexasMatch(mode, seatsPayload, shouldNavigate = true) {
+      if (texasBotTimer) clearTimeout(texasBotTimer);
+      if (capsaBotTimer) clearTimeout(capsaBotTimer);
+
+      activeTableEngine = 'texas';
+      texasState = {
+        mode,
+        roundNumber: 0,
+        smallBlind: 10,
+        bigBlind: 20,
+        dealerSeat: -1,
+        sbSeat: -1,
+        bbSeat: -1,
+        turnSeat: -1,
+        phase: 'preflop',
+        pot: 0,
+        currentBet: 0,
+        minRaise: 20,
+        deck: [],
+        communityCards: [],
+        players: seatsPayload.map(s => s ? {
+          seat: s.seat,
+          name: s.name,
+          avatar: s.avatar,
+          isBot: Boolean(s.isBot),
+          chips: s.chips,
+          holeCards: [],
+          folded: false,
+          allIn: false,
+          currentBet: 0,
+          totalHandBet: 0,
+          acted: false,
+          badge: ''
+        } : null),
+        statusText: '',
+        winnerInfo: null,
+        actionLogs: []
+      };
+
+      beginTexasRound();
+      if (shouldNavigate) {
+        showActiveTableNav(true);
+        navigate('table');
+        renderTexasTable();
+        triggerTexasBotIfNeeded();
+      }
+    }
+
+    function getNextOccupiedTexasSeat(fromSeat, requireCanBet = true) {
+      for (let step = 1; step <= 4; step++) {
+        const idx = (fromSeat + step) % 4;
+        const p = texasState.players[idx];
+        if (p && !p.folded && (!requireCanBet || (!p.allIn && p.chips > 0))) {
+          return idx;
+        }
+      }
+      return -1;
+    }
+
+    function beginTexasRound() {
+      if (texasBotTimer) clearTimeout(texasBotTimer);
+      texasState.players.forEach(p => {
+        if (p && p.chips <= 0) {
+          p.chips = 1000;
+          if (p.seat === 0) recordChipLedger('Rebuy Otomatis Meja Hold’em', 1000);
+        }
+      });
+
+      const activeSeats = texasState.players.filter(p => p && p.chips > 0).map(p => p.seat);
+      texasState.roundNumber += 1;
+      texasState.deck = createTexasDeck();
+      texasState.communityCards = [];
+      texasState.pot = 0;
+      texasState.currentBet = 0;
+      texasState.minRaise = texasState.bigBlind;
+      texasState.phase = 'preflop';
+      texasState.winnerInfo = null;
+      texasState.actionLogs = [];
+
+      texasState.players.forEach(p => {
+        if (!p) return;
+        p.holeCards = [texasState.deck.pop(), texasState.deck.pop()];
+        p.folded = false;
+        p.allIn = false;
+        p.currentBet = 0;
+        p.totalHandBet = 0;
+        p.acted = false;
+        p.badge = '';
+      });
+
+      texasState.dealerSeat = texasState.dealerSeat === -1
+        ? activeSeats[0]
+        : getNextOccupiedTexasSeat(texasState.dealerSeat, true);
+
+      if (activeSeats.length === 2) {
+        texasState.sbSeat = texasState.dealerSeat;
+        texasState.bbSeat = getNextOccupiedTexasSeat(texasState.dealerSeat, true);
+      } else {
+        texasState.sbSeat = getNextOccupiedTexasSeat(texasState.dealerSeat, true);
+        texasState.bbSeat = getNextOccupiedTexasSeat(texasState.sbSeat, true);
+      }
+
+      postTexasBlind(texasState.sbSeat, texasState.smallBlind, 'SB');
+      postTexasBlind(texasState.bbSeat, texasState.bigBlind, 'BB');
+      texasState.currentBet = Math.max(
+        texasState.players[texasState.sbSeat].currentBet,
+        texasState.players[texasState.bbSeat].currentBet
+      );
+
+      texasState.turnSeat = getNextOccupiedTexasSeat(texasState.bbSeat, true);
+      const firstP = texasState.players[texasState.turnSeat];
+      texasState.statusText = `Pre-Flop • Giliran ${firstP.name}`;
+      texasPrivacyUnlocked = !(texasState.mode === 'local' && !firstP.isBot);
+      SoundFX.cardFlip();
+    }
+
+    function postTexasBlind(seatIdx, amount, tag) {
+      const p = texasState.players[seatIdx];
+      const pay = Math.min(p.chips, amount);
+      p.chips -= pay;
+      p.currentBet += pay;
+      p.totalHandBet += pay;
+      texasState.pot += pay;
+      p.badge = `${tag} ${pay}`;
+      if (p.chips === 0) p.allIn = true;
+      appendActionLog(texasState.actionLogs, p.name, `Memasang ${tag} (${pay})`);
+    }
+
+    window.submitTexasAction = function(actionType) {
+      if (!texasState || texasState.phase === 'showdown') return;
+      const actor = texasState.players[texasState.turnSeat];
+      if (!actor || actor.isBot) return;
+      if (texasState.mode === 'online' && texasState.turnSeat !== onlineLobbyState.mySeat) return;
+
+      const raiseVal = Number(document.getElementById('texas-raise-input').value) || 0;
+      executeTexasTurn(texasState.turnSeat, actionType, raiseVal);
+    };
+
+    function executeTexasTurn(seatIdx, actionType, raiseTarget) {
+      const p = texasState.players[seatIdx];
+      const toCall = Math.max(0, texasState.currentBet - p.currentBet);
+
+      if (actionType === 'fold') {
+        p.folded = true;
+        p.acted = true;
+        p.badge = 'FOLD';
+        texasState.statusText = `${p.name} memilih Fold.`;
+        appendActionLog(texasState.actionLogs, p.name, 'Fold');
+        SoundFX.cardFlip();
+      } else if (actionType === 'call') {
+        if (toCall === 0) {
+          p.acted = true;
+          p.badge = 'CHECK';
+          texasState.statusText = `${p.name} Check.`;
+          appendActionLog(texasState.actionLogs, p.name, 'Check');
+          SoundFX.cardFlip();
+        } else {
+          const pay = Math.min(p.chips, toCall);
+          p.chips -= pay;
+          p.currentBet += pay;
+          p.totalHandBet += pay;
+          texasState.pot += pay;
+          p.acted = true;
+          p.allIn = p.chips === 0;
+          p.badge = p.allIn ? `ALL-IN ${p.currentBet}` : `CALL ${pay}`;
+          texasState.statusText = `${p.name} Call ${pay}.`;
+          appendActionLog(texasState.actionLogs, p.name, p.allIn ? `All-In (${p.currentBet})` : `Call ${pay}`);
+          SoundFX.chipBet();
+        }
+      } else if (actionType === 'raise') {
+        const maxBet = p.chips + p.currentBet;
+        const minTarget = Math.min(maxBet, texasState.currentBet + texasState.minRaise);
+        const target = Math.max(minTarget, Math.min(maxBet, raiseTarget));
+        const addChips = target - p.currentBet;
+
+        if (addChips <= toCall) {
+          executeTexasTurn(seatIdx, 'call', 0);
+          return;
+        }
+
+        const diff = target - texasState.currentBet;
+        if (diff >= texasState.minRaise) texasState.minRaise = diff;
+
+        p.chips -= addChips;
+        p.currentBet = target;
+        p.totalHandBet += addChips;
+        texasState.pot += addChips;
+        texasState.currentBet = target;
+        p.acted = true;
+        p.allIn = p.chips === 0;
+        p.badge = p.allIn ? `ALL-IN ${target}` : `RAISE ${target}`;
+
+        texasState.players.forEach((other, idx) => {
+          if (other && idx !== seatIdx && !other.folded && !other.allIn) other.acted = false;
+        });
+
+        texasState.statusText = `${p.name} Raise ke ${target}.`;
+        appendActionLog(texasState.actionLogs, p.name, `Raise ke ${target}`);
+        SoundFX.chipBet();
+      }
+
+      progressTexasState();
+
+      if (texasState.mode === 'online' && onlineLobbyState.room) {
+        onlineLobbyState.room.matchState = texasState;
+        onlineLobbyState.room.updatedAt = Date.now();
+        writeRoomToRegistry(onlineLobbyState.room);
+      }
+
+      renderTexasTable();
+      triggerTexasBotIfNeeded();
+    }
+
+    function progressTexasState() {
+      const alive = texasState.players.filter(p => p && !p.folded);
+      if (alive.length === 1) {
+        const soloWinner = alive[0];
+        const wonPot = texasState.pot;
+        soloWinner.chips += wonPot;
+        texasState.pot = 0;
+        texasState.phase = 'showdown';
+        texasState.turnSeat = -1;
+        texasPrivacyUnlocked = true;
+        texasState.winnerInfo = {
+          headline: `${soloWinner.name} Menang (+${wonPot} Chip)!`,
+          sub: 'Semua lawan memilih Fold',
+          winCards: []
+        };
+        texasState.statusText = texasState.winnerInfo.headline;
+        appendActionLog(texasState.actionLogs, 'MEJA', texasState.winnerInfo.headline);
+        finalizeTexasUserStats(soloWinner.seat === 0 ? wonPot : 0, 'Lawan Fold');
+        SoundFX.victoryFanfare();
+        return;
+      }
+
+      const canAct = alive.filter(p => !p.allIn);
+      const roundDone = canAct.every(p => p.acted && p.currentBet === texasState.currentBet);
+
+      if (roundDone) {
+        advanceTexasStreet();
+        return;
+      }
+
+      const nextSeat = getNextOccupiedTexasSeat(texasState.turnSeat, true);
+      if (nextSeat === -1) {
+        advanceTexasStreet();
+        return;
+      }
+
+      texasState.turnSeat = nextSeat;
+      const nextP = texasState.players[nextSeat];
+      texasState.statusText = `${texasPhaseTitle(texasState.phase)} • Giliran ${nextP.name}`;
+      texasPrivacyUnlocked = !(texasState.mode === 'local' && !nextP.isBot);
+    }
+
+    function advanceTexasStreet() {
+      texasState.currentBet = 0;
+      texasState.minRaise = texasState.bigBlind;
+      texasState.players.forEach(p => {
+        if (!p) return;
+        p.currentBet = 0;
+        p.acted = false;
+        if (!p.folded && !p.allIn) p.badge = '';
+      });
+
+      if (texasState.phase === 'preflop') {
+        texasState.phase = 'flop';
+        texasState.communityCards.push(texasState.deck.pop(), texasState.deck.pop(), texasState.deck.pop());
+        appendActionLog(texasState.actionLogs, 'DEALER', 'Membuka Flop (3 kartu)');
+        SoundFX.cardFlip();
+      } else if (texasState.phase === 'flop') {
+        texasState.phase = 'turn';
+        texasState.communityCards.push(texasState.deck.pop());
+        appendActionLog(texasState.actionLogs, 'DEALER', 'Membuka Turn (kartu ke-4)');
+        SoundFX.cardFlip();
+      } else if (texasState.phase === 'turn') {
+        texasState.phase = 'river';
+        texasState.communityCards.push(texasState.deck.pop());
+        appendActionLog(texasState.actionLogs, 'DEALER', 'Membuka River (kartu ke-5)');
+        SoundFX.cardFlip();
+      } else {
+        resolveTexasShowdown();
+        return;
+      }
+
+      const canStillBet = texasState.players.filter(p => p && !p.folded && !p.allIn);
+      if (canStillBet.length <= 1) {
+        while (texasState.communityCards.length < 5) {
+          texasState.communityCards.push(texasState.deck.pop());
+        }
+        resolveTexasShowdown();
+        return;
+      }
+
+      const nextPostFlop = getNextOccupiedTexasSeat(texasState.dealerSeat, true);
+      texasState.turnSeat = nextPostFlop;
+      const nextP = texasState.players[nextPostFlop];
+      texasState.statusText = `${texasPhaseTitle(texasState.phase)} • Giliran ${nextP.name}`;
+      texasPrivacyUnlocked = !(texasState.mode === 'local' && !nextP.isBot);
+    }
+
+    function resolveTexasShowdown() {
+      texasState.phase = 'showdown';
+      texasState.turnSeat = -1;
+      texasPrivacyUnlocked = true;
+
+      const contenders = texasState.players.filter(p => p && !p.folded);
+      const evals = contenders.map(p => ({
+        player: p,
+        hand: evaluateBest7CardHand([...p.holeCards, ...texasState.communityCards])
+      }));
+
+      // Side Pot & Split Pot Calculation
+      const levels = [...new Set(contenders.map(p => p.totalHandBet))].sort((a, b) => a - b);
+      let prev = 0;
+      const payouts = {};
+
+      for (const lvl of levels) {
+        if (lvl <= prev) continue;
+        const slice = lvl - prev;
+        let layerPot = 0;
+        texasState.players.forEach(p => {
+          if (p && p.totalHandBet > prev) layerPot += Math.min(slice, p.totalHandBet - prev);
+        });
+        const eligible = evals.filter(e => e.player.totalHandBet >= lvl);
+        if (eligible.length > 0 && layerPot > 0) {
+          const topScore = Math.max(...eligible.map(e => e.hand.score));
+          const winners = eligible.filter(e => e.hand.score === topScore);
+          const each = Math.floor(layerPot / winners.length);
+          let rem = layerPot % winners.length;
+          winners.forEach(w => {
+            const bonus = rem > 0 ? 1 : 0;
+            if (rem > 0) rem--;
+            payouts[w.player.seat] = (payouts[w.player.seat] || 0) + each + bonus;
+          });
+        }
+        prev = lvl;
+      }
+
+      const summaryParts = [];
+      Object.entries(payouts).forEach(([seatStr, amt]) => {
+        const s = Number(seatStr);
+        texasState.players[s].chips += amt;
+        texasState.players[s].badge = `MENANG +${amt}`;
+        summaryParts.push(`${texasState.players[s].name} (+${amt})`);
+      });
+
+      evals.sort((a, b) => b.hand.score - a.hand.score);
+      const bestHandObj = evals[0].hand;
+      texasState.pot = 0;
+
+      texasState.winnerInfo = {
+        headline: `Pemenang: ${summaryParts.join(' & ')}`,
+        sub: `Kombinasi: ${bestHandObj.name}`,
+        winCards: bestHandObj.cards
+      };
+      texasState.statusText = `${texasState.winnerInfo.headline} (${bestHandObj.name})`;
+      appendActionLog(texasState.actionLogs, 'SHOWDOWN', texasState.statusText);
+
+      const mySeat = texasState.mode === 'online' ? onlineLobbyState.mySeat : 0;
+      finalizeTexasUserStats(payouts[mySeat] || 0, bestHandObj.name);
+      SoundFX.victoryFanfare();
+    }
+
+    function finalizeTexasUserStats(wonAmount, handName) {
+      const mySeat = texasState.mode === 'online' ? onlineLobbyState.mySeat : 0;
+      const me = texasState.players[mySeat];
+      if (!me) return;
+      const user = getActiveUser();
+      const diff = me.chips - user.chips;
+      if (diff !== 0) {
+        recordChipLedger(`Texas Hold’em Ronde #${texasState.roundNumber}`, diff);
+      }
+      recordMatchOutcome(
+        'Texas Hold’em',
+        texasState.mode.toUpperCase(),
+        wonAmount > 0,
+        diff,
+        handName
+      );
+    }
+
+    window.startNextTexasRound = function() {
+      if (!texasState) return;
+      beginTexasRound();
+      if (texasState.mode === 'online' && onlineLobbyState.room) {
+        onlineLobbyState.room.matchState = texasState;
+        onlineLobbyState.room.updatedAt = Date.now();
+        writeRoomToRegistry(onlineLobbyState.room);
+      }
+      renderTexasTable();
+      triggerTexasBotIfNeeded();
+    };
+
+    function triggerTexasBotIfNeeded() {
+      if (texasBotTimer) clearTimeout(texasBotTimer);
+      if (!texasState || texasState.phase === 'showdown' || texasState.turnSeat === -1) return;
+      const bot = texasState.players[texasState.turnSeat];
+      if (!bot || !bot.isBot) return;
+      if (texasState.mode === 'online' && !onlineLobbyState.isHost) return;
+
+      const wait = AppStore.settings.animSpeed === 'fast' ? 480 : 900;
+      texasBotTimer = setTimeout(() => {
+        if (!texasState || texasState.phase === 'showdown') return;
+        const p = texasState.players[texasState.turnSeat];
+        if (!p || !p.isBot) return;
+
+        const toCall = Math.max(0, texasState.currentBet - p.currentBet);
+        let strength = 0.4;
+        if (texasState.phase === 'preflop') {
+          const r1 = p.holeCards[0].rank;
+          const r2 = p.holeCards[1].rank;
+          strength = (r1 + r2) / 28 + (r1 === r2 ? 0.3 : 0);
+        } else {
+          const ev = evaluateBest7CardHand([...p.holeCards, ...texasState.communityCards]);
+          strength = 0.25 + ev.category * 0.14;
+        }
+
+        if (toCall === 0) {
+          if (strength > 0.65 && p.chips > texasState.bigBlind && Math.random() < 0.55) {
+            executeTexasTurn(p.seat, 'raise', p.currentBet + texasState.minRaise);
+          } else {
+            executeTexasTurn(p.seat, 'call', 0);
+          }
+        } else if (strength < 0.36 && toCall > texasState.bigBlind && Math.random() < 0.65) {
+          executeTexasTurn(p.seat, 'fold', 0);
+        } else if (strength > 0.78 && p.chips > toCall + texasState.minRaise && Math.random() < 0.45) {
+          executeTexasTurn(p.seat, 'raise', texasState.currentBet + texasState.minRaise);
+        } else {
+          executeTexasTurn(p.seat, 'call', 0);
+        }
+      }, wait);
+    }
+
+    function texasPhaseTitle(ph) {
+      return { preflop: 'Pre-Flop', flop: 'Flop', turn: 'Turn', river: 'River', showdown: 'Showdown' }[ph] || ph;
+    }
+
+    function renderTexasTable() {
+      if (!texasState) return;
+      document.getElementById('table-game-title').textContent = 'TEXAS HOLD’EM POKER';
+      document.getElementById('table-mode-tag').textContent = texasState.mode === 'online'
+        ? `ONLINE • ${onlineLobbyState.roomCode}`
+        : texasState.mode.toUpperCase();
+      document.getElementById('table-round-sub').textContent = `Ronde #${texasState.roundNumber} • ${texasPhaseTitle(texasState.phase)}`;
+
+      document.getElementById('table-center-label').textContent = 'Total Pot:';
+      document.getElementById('table-center-value').textContent = texasState.pot.toLocaleString('id-ID');
+      document.getElementById('table-status-banner').textContent = texasState.statusText;
+
+      // 5 Community Cards
+      const centerCards = document.getElementById('table-center-cards');
+      let commHtml = '';
+      for (let i = 0; i < 5; i++) {
+        const c = texasState.communityCards[i];
+        if (c) {
+          const win = texasState.winnerInfo && texasState.winnerInfo.winCards.some(w => w.rank === c.rank && w.suit === c.suit);
+          commHtml += renderCardElement(c, true, TEXAS_RANK_TEXT, 'w-11 h-16 sm:w-14 sm:h-20', `anim-flip ${win ? 'winner-highlight' : ''}`);
+        } else {
+          commHtml += `<div class="w-11 h-16 sm:w-14 sm:h-20 rounded-lg border border-dashed border-gold-500/25 bg-obsidian-950/30"></div>`;
+        }
+      }
+      centerCards.innerHTML = commHtml;
+
+      // 4 Seats
+      for (let i = 0; i < 4; i++) {
+        const pod = document.getElementById(`seat-pod-${i}`);
+        const p = texasState.players[i];
+        if (!p) {
+          pod.innerHTML = '';
+          continue;
+        }
+        const isTurn = texasState.phase !== 'showdown' && texasState.turnSeat === i;
+        let revealCards = false;
+        if (texasState.phase === 'showdown' && !p.folded) revealCards = true;
+        else if (texasState.mode === 'bot' && i === 0) revealCards = true;
+        else if (texasState.mode === 'online' && i === onlineLobbyState.mySeat) revealCards = true;
+        else if (texasState.mode === 'local' && isTurn && texasPrivacyUnlocked) revealCards = true;
+
+        const holeHtml = p.holeCards.map(c => {
+          const win = texasState.winnerInfo && texasState.winnerInfo.winCards.some(w => w.rank === c.rank && w.suit === c.suit);
+          return renderCardElement(c, revealCards, TEXAS_RANK_TEXT, 'w-8 h-11 sm:w-10 sm:h-14', `anim-deal ${win ? 'winner-highlight' : ''}`);
+        }).join('');
+
+        const tags = [];
+        if (texasState.dealerSeat === i) tags.push(`<span class="w-4 h-4 rounded-full bg-white text-obsidian-950 font-black text-[9px] inline-flex items-center justify-center">D</span>`);
+        if (texasState.sbSeat === i) tags.push(`<span class="px-1 rounded bg-sky-900 text-sky-200 font-bold text-[8px]">SB</span>`);
+        if (texasState.bbSeat === i) tags.push(`<span class="px-1 rounded bg-amber-900 text-amber-200 font-bold text-[8px]">BB</span>`);
+
+        pod.innerHTML = `
+          <div class="flex flex-col items-center ${p.folded ? 'opacity-45 grayscale' : ''}">
+            <div class="flex items-center -space-x-2 mb-1 z-10">${holeHtml}</div>
+            <div class="bg-obsidian-900/95 border ${isTurn ? 'border-gold-400 turn-glow' : 'border-gold-500/35'} rounded-xl px-2.5 py-1.5 min-w-[114px] sm:min-w-[140px] shadow-xl">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 sm:w-8 sm:h-8 shrink-0">${getAvatarMarkup(p.avatar)}</div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-[11px] sm:text-xs font-bold text-white truncate max-w-[72px]">${escapeHTML(p.name)}</span>
+                    <div class="flex items-center gap-0.5">${tags.join('')}</div>
+                  </div>
+                  <div class="font-mono text-[11px] font-extrabold text-gold-300">${p.chips.toLocaleString('id-ID')}</div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-1 flex items-center gap-1 min-h-[18px]">
+              ${p.currentBet > 0 ? `<span class="anim-chip px-2 py-0.5 rounded-full bg-gold-500 text-obsidian-950 font-mono font-black text-[9px]">Bet ${p.currentBet}</span>` : ''}
+              ${p.badge ? `<span class="px-2 py-0.5 rounded-full bg-obsidian-950 border border-gold-500/30 text-gold-300 font-bold text-[9px] uppercase">${p.badge}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // Privacy Overlay
+      const privEl = document.getElementById('local-privacy-overlay');
+      if (texasState.mode === 'local' && texasState.phase !== 'showdown' && !texasPrivacyUnlocked && texasState.turnSeat !== -1) {
+        document.getElementById('privacy-next-player-name').textContent = texasState.players[texasState.turnSeat].name;
+        privEl.classList.remove('hidden');
+      } else {
+        privEl.classList.add('hidden');
+      }
+
+      // Controls Switch
+      document.getElementById('controls-texas-panel').classList.remove('hidden');
+      document.getElementById('controls-capsa-panel').classList.add('hidden');
+
+      const showBar = document.getElementById('texas-showdown-bar');
+      const betBar = document.getElementById('texas-betting-bar');
+
+      if (texasState.phase === 'showdown') {
+        showBar.classList.remove('hidden');
+        showBar.classList.add('flex');
+        betBar.classList.add('hidden');
+        document.getElementById('texas-winner-headline').textContent = texasState.winnerInfo.headline;
+        document.getElementById('texas-winner-sub').textContent = texasState.winnerInfo.sub;
+        const nextBtn = document.getElementById('btn-texas-next-round');
+        nextBtn.disabled = texasState.mode === 'online' && !onlineLobbyState.isHost;
+      } else {
+        showBar.classList.add('hidden');
+        showBar.classList.remove('flex');
+        betBar.classList.remove('hidden');
+
+        const activeP = texasState.players[texasState.turnSeat];
+        let myViewer = 0;
+        if (texasState.mode === 'online') myViewer = onlineLobbyState.mySeat;
+        else if (texasState.mode === 'local' && activeP && !activeP.isBot) myViewer = activeP.seat;
+
+        const viewerP = texasState.players[myViewer];
+        if (viewerP && viewerP.holeCards.length === 2) {
+          document.getElementById('texas-live-hand-name').textContent =
+            evaluateBest7CardHand([...viewerP.holeCards, ...texasState.communityCards]).name;
+        }
+
+        const myTurn = activeP && !activeP.isBot &&
+          (texasState.mode !== 'online' || texasState.turnSeat === onlineLobbyState.mySeat) &&
+          (texasState.mode !== 'local' || texasPrivacyUnlocked);
+
+        const foldB = document.getElementById('btn-tx-fold');
+        const callB = document.getElementById('btn-tx-call');
+        const raiseB = document.getElementById('btn-tx-raise');
+        const raiseInp = document.getElementById('texas-raise-input');
+
+        if (!myTurn) {
+          foldB.disabled = true;
+          callB.disabled = true;
+          raiseB.disabled = true;
+          callB.textContent = 'Menunggu...';
+        } else {
+          foldB.disabled = false;
+          callB.disabled = false;
+          const toCall = Math.max(0, texasState.currentBet - activeP.currentBet);
+          callB.textContent = toCall === 0 ? 'Check' : `Call ${Math.min(activeP.chips, toCall)}`;
+
+          const maxBet = activeP.chips + activeP.currentBet;
+          const minTarget = Math.min(maxBet, texasState.currentBet + texasState.minRaise);
+          raiseB.disabled = maxBet <= texasState.currentBet;
+          raiseInp.min = minTarget;
+          raiseInp.max = maxBet;
+          if (Number(raiseInp.value) < minTarget) raiseInp.value = minTarget;
+          syncTexasRaiseButtonLabel();
+        }
+      }
+    }
+
+    window.syncTexasRaiseButtonLabel = function() {
+      const val = Number(document.getElementById('texas-raise-input').value) || 0;
+      document.getElementById('btn-tx-raise').textContent = `Raise ${val}`;
+    };
+
+    window.applyTexasRaisePreset = function(preset) {
+      if (!texasState || texasState.turnSeat === -1) return;
+      const p = texasState.players[texasState.turnSeat];
+      const inp = document.getElementById('texas-raise-input');
+      const minV = Number(inp.min);
+      const maxV = Number(inp.max);
+      let target = minV;
+      if (preset === '2x') target = Math.max(minV, texasState.currentBet * 2 || 40);
+      else if (preset === 'pot') target = Math.max(minV, texasState.currentBet + texasState.pot);
+      else if (preset === 'allin') target = maxV;
+      inp.value = Math.min(maxV, Math.max(minV, target));
+      syncTexasRaiseButtonLabel();
+    };
+
+    /* =======================================================================
+     * 7. ENGINE B: CAPSA BANTING / BIG TWO (52 CARDS, 13 PER PLAYER, 3♦ START)
+     * ======================================================================= */
+    let capsaState = null;
+    let capsaBotTimer = null;
+    let capsaPickedIds = new Set();
+    let capsaSortBy = 'rank'; // 'rank' | 'suit'
+    let capsaPrivacyUnlocked = true;
+
+    const CAPSA_SUIT_VAL = { D: 0, C: 1, H: 2, S: 3 }; // ♦ < ♣ < ♥ < ♠
+
+    function getCapsaCardStrength(card) {
+      return (card.rank - 3) * 4 + CAPSA_SUIT_VAL[card.suit];
+    }
+
+    function createCapsaDeck52() {
+      const deck = [];
+      for (const s of ['D', 'C', 'H', 'S']) {
+        for (let r = 3; r <= 15; r++) {
+          deck.push({ id: `${r}_${s}`, rank: r, suit: s });
+        }
+      }
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      return deck;
+    }
+
+    function sortCapsaCards(cards, mode = 'rank') {
+      return [...cards].sort((a, b) => {
+        if (mode === 'suit') {
+          if (CAPSA_SUIT_VAL[a.suit] !== CAPSA_SUIT_VAL[b.suit]) {
+            return CAPSA_SUIT_VAL[a.suit] - CAPSA_SUIT_VAL[b.suit];
+          }
+          return a.rank - b.rank;
+        }
+        return getCapsaCardStrength(a) - getCapsaCardStrength(b);
+      });
+    }
+
+    function evaluateCapsaCombo(rawCards) {
+      if (!rawCards || rawCards.length === 0) return null;
+      const cards = [...rawCards].sort((a, b) => getCapsaCardStrength(a) - getCapsaCardStrength(b));
+      const n = cards.length;
+
+      if (n === 1) {
+        const s = CARD_SUITS.find(x => x.code === cards[0].suit).symbol;
+        return { count: 1, cat5: 0, power: getCapsaCardStrength(cards[0]), label: `Single ${CAPSA_RANK_TEXT[cards[0].rank]}${s}`, cards };
+      }
+
+      if (n === 2) {
+        if (cards[0].rank !== cards[1].rank) return null;
+        const s = CARD_SUITS.find(x => x.code === cards[1].suit).symbol;
+        return { count: 2, cat5: 0, power: getCapsaCardStrength(cards[1]), label: `Pair ${CAPSA_RANK_TEXT[cards[1].rank]} (${s})`, cards };
+      }
+
+      if (n === 3) {
+        if (cards[0].rank === cards[1].rank && cards[1].rank === cards[2].rank) {
+          return { count: 3, cat5: 0, power: cards[2].rank, label: `Triple ${CAPSA_RANK_TEXT[cards[2].rank]}`, cards };
+        }
+        return null;
+      }
+
+      if (n !== 5) return null;
+
+      // 5-Card Combos: Straight (1) < Flush (2) < Full House (3) < Four of a Kind (4) < Straight Flush (5)
+      const ranks = cards.map(c => c.rank);
+      const suits = cards.map(c => c.suit);
+      const isFlush = suits.every(s => s === suits[0]);
+
+      let isStraight = false;
+      let topStraightCard = cards[4];
+      const uniq = [...new Set(ranks)];
+      if (uniq.length === 5) {
+        if (ranks[4] - ranks[0] === 4 && ranks[4] <= 14) {
+          isStraight = true;
+          topStraightCard = cards[4];
+        } else if (ranks[0] === 3 && ranks[1] === 4 && ranks[2] === 5 && ranks[3] === 14 && ranks[4] === 15) {
+          // A-2-3-4-5 wheel straight
+          isStraight = true;
+          topStraightCard = cards[2];
+        }
+      }
+
+      const freq = {};
+      ranks.forEach(r => { freq[r] = (freq[r] || 0) + 1; });
+      const groups = Object.entries(freq)
+        .map(([r, cnt]) => ({ rank: Number(r), cnt }))
+        .sort((a, b) => b.cnt - a.cnt || b.rank - a.rank);
+
+      if (isFlush && isStraight) {
+        const s = CARD_SUITS.find(x => x.code === topStraightCard.suit).symbol;
+        return { count: 5, cat5: 5, power: getCapsaCardStrength(topStraightCard), label: `Straight Flush (${CAPSA_RANK_TEXT[topStraightCard.rank]}${s})`, cards };
+      }
+      if (groups[0].cnt === 4) {
+        return { count: 5, cat5: 4, power: groups[0].rank, label: `Four of a Kind (${CAPSA_RANK_TEXT[groups[0].rank]})`, cards };
+      }
+      if (groups[0].cnt === 3 && groups[1].cnt === 2) {
+        return { count: 5, cat5: 3, power: groups[0].rank, label: `Full House (${CAPSA_RANK_TEXT[groups[0].rank]})`, cards };
+      }
+      if (isFlush) {
+        const desc = [...cards].reverse();
+        const score = desc.reduce((acc, c) => acc * 16 + c.rank, 0) * 4 + CAPSA_SUIT_VAL[desc[0].suit];
+        const s = CARD_SUITS.find(x => x.code === desc[0].suit).symbol;
+        return { count: 5, cat5: 2, power: score, label: `Flush ${s} (${CAPSA_RANK_TEXT[desc[0].rank]} High)`, cards };
+      }
+      if (isStraight) {
+        const s = CARD_SUITS.find(x => x.code === topStraightCard.suit).symbol;
+        return { count: 5, cat5: 1, power: getCapsaCardStrength(topStraightCard), label: `Straight (${CAPSA_RANK_TEXT[topStraightCard.rank]}${s})`, cards };
+      }
+
+      return null;
+    }
+
+    function doesCapsaComboBeatTable(cand, tableCombo, mustHave3D) {
+      if (!cand) return false;
+      if (mustHave3D && !cand.cards.some(c => c.rank === 3 && c.suit === 'D')) return false;
+      if (!tableCombo) return true;
+      if (cand.count !== tableCombo.count) return false;
+      if (cand.count === 5 && cand.cat5 !== tableCombo.cat5) {
+        return cand.cat5 > tableCombo.cat5;
+      }
+      return cand.power > tableCombo.power;
+    }
+
+    function findValidCapsaMoves(hand, tableCombo, mustHave3D) {
+      const sorted = sortCapsaCards(hand, 'rank');
+      const moves = [];
+      const byRank = {};
+      const bySuit = { D: [], C: [], H: [], S: [] };
+      sorted.forEach(c => {
+        if (!byRank[c.rank]) byRank[c.rank] = [];
+        byRank[c.rank].push(c);
+        bySuit[c.suit].push(c);
+      });
+
+      const reqCount = tableCombo ? tableCombo.count : null;
+
+      if (!reqCount || reqCount === 1) {
+        sorted.forEach(c => {
+          const ev = evaluateCapsaCombo([c]);
+          if (doesCapsaComboBeatTable(ev, tableCombo, mustHave3D)) moves.push(ev);
+        });
+      }
+      if (!reqCount || reqCount === 2) {
+        Object.values(byRank).forEach(g => {
+          if (g.length >= 2) {
+            const ev = evaluateCapsaCombo([g[0], g[1]]);
+            if (doesCapsaComboBeatTable(ev, tableCombo, mustHave3D)) moves.push(ev);
+          }
+        });
+      }
+      if (!reqCount || reqCount === 3) {
+        Object.values(byRank).forEach(g => {
+          if (g.length >= 3) {
+            const ev = evaluateCapsaCombo([g[0], g[1], g[2]]);
+            if (doesCapsaComboBeatTable(ev, tableCombo, mustHave3D)) moves.push(ev);
+          }
+        });
+      }
+      if (!reqCount || reqCount === 5) {
+        const seqs = [
+          [14, 15, 3, 4, 5], [3, 4, 5, 6, 7], [4, 5, 6, 7, 8], [5, 6, 7, 8, 9],
+          [6, 7, 8, 9, 10], [7, 8, 9, 10, 11], [8, 9, 10, 11, 12], [9, 10, 11, 12, 13], [10, 11, 12, 13, 14]
+        ];
+        seqs.forEach(seq => {
+          if (seq.every(r => byRank[r] && byRank[r].length > 0)) {
+            const pick = seq.map(r => byRank[r][0]);
+            const ev = evaluateCapsaCombo(pick);
+            if (doesCapsaComboBeatTable(ev, tableCombo, mustHave3D)) moves.push(ev);
+          }
+        });
+        Object.values(bySuit).forEach(sc => {
+          if (sc.length >= 5) {
+            const ev = evaluateCapsaCombo(sc.slice(0, 5));
+            if (doesCapsaComboBeatTable(ev, tableCombo, mustHave3D)) moves.push(ev);
+          }
+        });
+        const trips = Object.values(byRank).filter(g => g.length >= 3);
+        const pairs = Object.values(byRank).filter(g => g.length >= 2);
+        trips.forEach(t => pairs.forEach(p => {
+          if (t[0].rank !== p[0].rank) {
+            const ev = evaluateCapsaCombo([t[0], t[1], t[2], p[0], p[1]]);
+            if (doesCapsaComboBeatTable(ev, tableCombo, mustHave3D)) moves.push(ev);
+          }
+        }));
+        Object.values(byRank).filter(g => g.length === 4).forEach(q => {
+          const kick = sorted.find(c => c.rank !== q[0].rank);
+          if (kick) {
+            const ev = evaluateCapsaCombo([...q, kick]);
+            if (doesCapsaComboBeatTable(ev, tableCombo, mustHave3D)) moves.push(ev);
+          }
+        });
+      }
+      return moves;
+    }
+
+    function initCapsaMatch(mode, seatsPayload, shouldNavigate = true, roundNum = 1, forcedStarter = -1) {
+      if (texasBotTimer) clearTimeout(texasBotTimer);
+      if (capsaBotTimer) clearTimeout(capsaBotTimer);
+
+      activeTableEngine = 'capsa';
+      capsaPickedIds.clear();
+
+      // Deal 52 unique cards evenly (13 cards per player, zero duplicates)
+      const deck = createCapsaDeck52();
+      const players = seatsPayload.map((s, idx) => ({
+        seat: idx,
+        name: s.name,
+        avatar: s.avatar,
+        isBot: Boolean(s.isBot),
+        chips: s.chips ?? 1000,
+        hand: sortCapsaCards(deck.slice(idx * 13, (idx + 1) * 13), capsaSortBy),
+        statusBadge: ''
+      }));
+
+      let starter = forcedStarter;
+      let mustHave3D = false;
+      if (starter === -1) {
+        starter = players.findIndex(p => p.hand.some(c => c.rank === 3 && c.suit === 'D'));
+        if (starter === -1) starter = 0;
+        mustHave3D = true;
+      }
+
+      capsaState = {
+        mode,
+        roundNumber: roundNum,
+        turnSeat: starter,
+        lastPlayedSeat: -1,
+        tableCombo: null,
+        passStreak: 0,
+        mustHave3D,
+        finished: false,
+        winnerSeat: -1,
+        players,
+        statusText: mustHave3D
+          ? `${players[starter].name} memegang 3♦ dan membuka permainan!`
+          : `${players[starter].name} mendapat Kontrol Bebas!`,
+        actionLogs: []
+      };
+
+      appendActionLog(capsaState.actionLogs, 'MEJA', capsaState.statusText);
+      capsaPrivacyUnlocked = !(mode === 'local' && !players[starter].isBot);
+      SoundFX.cardFlip();
+
+      if (shouldNavigate) {
+        showActiveTableNav(true);
+        navigate('table');
+        renderCapsaTable();
+        triggerCapsaBotIfNeeded();
+      }
+    }
+
+    function getCapsaMyViewerSeat() {
+      if (!capsaState) return 0;
+      if (capsaState.mode === 'online') return onlineLobbyState.mySeat;
+      if (capsaState.mode === 'local') {
+        const cur = capsaState.players[capsaState.turnSeat];
+        if (cur && !cur.isBot) return cur.seat;
+      }
+      return 0;
+    }
+
+    window.toggleCapsaCardLift = function(cardId) {
+      if (!capsaState || capsaState.finished) return;
+      const viewerSeat = getCapsaMyViewerSeat();
+      if (capsaState.turnSeat !== viewerSeat) return;
+
+      if (capsaPickedIds.has(cardId)) {
+        capsaPickedIds.delete(cardId);
+      } else {
+        if (capsaPickedIds.size >= 5) {
+          showToast('Maksimal 5 kartu dapat dipilih dalam satu kombinasi.', 'info');
+          return;
+        }
+        capsaPickedIds.add(cardId);
+      }
+      SoundFX.cardFlip();
+      renderCapsaTable();
+    };
+
+    window.resetCapsaSelection = function() {
+      capsaPickedIds.clear();
+      renderCapsaTable();
+    };
+
+    window.toggleCapsaSort = function() {
+      capsaSortBy = capsaSortBy === 'rank' ? 'suit' : 'rank';
+      document.getElementById('btn-capsa-sort-mode').textContent =
+        capsaSortBy === 'rank' ? 'Urut: Angka' : 'Urut: Bunga';
+      if (capsaState) {
+        capsaState.players.forEach(p => { p.hand = sortCapsaCards(p.hand, capsaSortBy); });
+        renderCapsaTable();
+      }
+    };
+
+    window.submitCapsaPlayCard = function() {
+      if (!capsaState || capsaState.finished) return;
+      const viewerSeat = getCapsaMyViewerSeat();
+      if (capsaState.turnSeat !== viewerSeat) return;
+
+      const player = capsaState.players[viewerSeat];
+      const selected = player.hand.filter(c => capsaPickedIds.has(c.id));
+      const combo = evaluateCapsaCombo(selected);
+
+      if (!combo || !doesCapsaComboBeatTable(combo, capsaState.tableCombo, capsaState.mustHave3D)) {
+        showToast('Kombinasi kartu belum valid atau tidak mengalahkan meja.', 'error');
+        return;
+      }
+
+      executeCapsaPlay(viewerSeat, combo);
+    };
+
+    window.submitCapsaPass = function() {
+      if (!capsaState || capsaState.finished) return;
+      const viewerSeat = getCapsaMyViewerSeat();
+      if (capsaState.turnSeat !== viewerSeat) return;
+      if (!capsaState.tableCombo || capsaState.mustHave3D) {
+        showToast('Anda memegang Kontrol Bebas dan wajib mengeluarkan kartu!', 'error');
+        return;
+      }
+      executeCapsaPass(viewerSeat);
+    };
+
+    function executeCapsaPlay(seatIdx, combo) {
+      const player = capsaState.players[seatIdx];
+      const playedIds = new Set(combo.cards.map(c => c.id));
+      player.hand = player.hand.filter(c => !playedIds.has(c.id));
+      player.statusBadge = combo.label;
+
+      capsaState.tableCombo = combo;
+      capsaState.lastPlayedSeat = seatIdx;
+      capsaState.passStreak = 0;
+      capsaState.mustHave3D = false;
+      capsaPickedIds.clear();
+
+      appendActionLog(capsaState.actionLogs, player.name, `Membanting ${combo.label}`);
+      SoundFX.cardSlam();
+
+      if (player.hand.length === 0) {
+        finishCapsaRound(seatIdx);
+        return;
+      }
+
+      const nextSeat = (seatIdx + 1) % 4;
+      capsaState.turnSeat = nextSeat;
+      const nextP = capsaState.players[nextSeat];
+      capsaState.statusText = `${player.name}: ${combo.label} • Giliran ${nextP.name}`;
+      capsaPrivacyUnlocked = !(capsaState.mode === 'local' && !nextP.isBot);
+
+      syncAndRenderCapsa();
+    }
+
+    function executeCapsaPass(seatIdx) {
+      const player = capsaState.players[seatIdx];
+      player.statusBadge = 'PASS';
+      capsaPickedIds.clear();
+      capsaState.passStreak += 1;
+
+      appendActionLog(capsaState.actionLogs, player.name, 'Pass');
+      SoundFX.cardFlip();
+
+      if (capsaState.passStreak >= 3 && capsaState.lastPlayedSeat !== -1) {
+        const ctrlSeat = capsaState.lastPlayedSeat;
+        const ctrlPlayer = capsaState.players[ctrlSeat];
+        capsaState.tableCombo = null;
+        capsaState.passStreak = 0;
+        capsaState.turnSeat = ctrlSeat;
+        capsaState.players.forEach(p => { p.statusBadge = ''; });
+        capsaState.statusText = `3x Pass! ${ctrlPlayer.name} mendapat Kontrol Bebas.`;
+        appendActionLog(capsaState.actionLogs, 'MEJA', capsaState.statusText);
+        capsaPrivacyUnlocked = !(capsaState.mode === 'local' && !ctrlPlayer.isBot);
+      } else {
+        const nextSeat = (seatIdx + 1) % 4;
+        capsaState.turnSeat = nextSeat;
+        const nextP = capsaState.players[nextSeat];
+        capsaState.statusText = `${player.name} Pass • Giliran ${nextP.name}`;
+        capsaPrivacyUnlocked = !(capsaState.mode === 'local' && !nextP.isBot);
+      }
+
+      syncAndRenderCapsa();
+    }
+
+    function syncAndRenderCapsa() {
+      if (capsaState.mode === 'online' && onlineLobbyState.room) {
+        onlineLobbyState.room.matchState = capsaState;
+        onlineLobbyState.room.updatedAt = Date.now();
+        writeRoomToRegistry(onlineLobbyState.room);
+      }
+      renderCapsaTable();
+      triggerCapsaBotIfNeeded();
+    }
+
+    function finishCapsaRound(winnerSeat) {
+      capsaState.finished = true;
+      capsaState.winnerSeat = winnerSeat;
+      capsaState.turnSeat = -1;
+      capsaPrivacyUnlocked = true;
+
+      const winner = capsaState.players[winnerSeat];
+      let totalWon = 0;
+
+      const rows = capsaState.players.map(p => {
+        if (p.seat === winnerSeat) return { player: p, rem: 0, delta: 0, isWin: true };
+        const rem = p.hand.length;
+        const mult = rem >= 10 ? 2 : 1;
+        const penalty = rem * 10 * mult;
+        totalWon += penalty;
+        p.chips = Math.max(0, p.chips - penalty);
+        return { player: p, rem, delta: -penalty, isWin: false };
+      });
+
+      winner.chips += totalWon;
+      rows.find(r => r.isWin).delta = totalWon;
+      capsaState.statusText = `${winner.name} Menang Capsa Banting (+${totalWon} Chip)!`;
+      appendActionLog(capsaState.actionLogs, 'PEMENANG', capsaState.statusText);
+
+      const mySeat = capsaState.mode === 'online' ? onlineLobbyState.mySeat : 0;
+      const myRow = rows.find(r => r.player.seat === mySeat);
+      if (myRow) {
+        if (myRow.delta !== 0) recordChipLedger(`Capsa Banting Ronde #${capsaState.roundNumber}`, myRow.delta);
+        recordMatchOutcome(
+          'Capsa Banting',
+          capsaState.mode.toUpperCase(),
+          myRow.isWin,
+          myRow.delta,
+          myRow.isWin ? `Kartu habis (+${totalWon} chip)` : `Sisa ${myRow.rem} kartu`
+        );
+      }
+
+      if (capsaState.mode === 'online' && onlineLobbyState.room) {
+        onlineLobbyState.room.matchState = capsaState;
+        onlineLobbyState.room.updatedAt = Date.now();
+        writeRoomToRegistry(onlineLobbyState.room);
+      }
+
+      renderCapsaTable();
+      SoundFX.victoryFanfare();
+
+      document.getElementById('capsa-res-title').textContent = `${winner.name} Menang!`;
+      document.getElementById('capsa-res-sub').textContent = `Kartu habis pertama • Hadiah +${totalWon.toLocaleString('id-ID')} Chip Virtual`;
+      document.getElementById('capsa-res-breakdown').innerHTML = rows.map(r => `
+        <div class="bg-obsidian-950 border ${r.isWin ? 'border-gold-400' : 'border-gold-500/20'} rounded-xl p-3 flex items-center justify-between text-xs">
+          <div>
+            <span class="font-bold text-white">${escapeHTML(r.player.name)}</span>
+            <span class="block text-[11px] text-gray-400">${r.isWin ? '0 kartu tersisa (Menang)' : `Sisa ${r.rem} kartu`}</span>
+          </div>
+          <span class="font-mono font-extrabold ${r.delta >= 0 ? 'text-emerald-400' : 'text-red-400'}">
+            ${r.delta >= 0 ? '+' : ''}${r.delta} Chip
+          </span>
+        </div>
+      `).join('');
+      document.getElementById('modal-capsa-result').classList.remove('hidden');
+    }
+
+    window.startNextCapsaRound = function() {
+      document.getElementById('modal-capsa-result').classList.add('hidden');
+      if (!capsaState) return;
+      const seats = capsaState.players.map(p => ({
+        seat: p.seat, name: p.name, avatar: p.avatar, isBot: p.isBot, chips: p.chips
+      }));
+      initCapsaMatch(capsaState.mode, seats, false, capsaState.roundNumber + 1, capsaState.winnerSeat);
+      syncAndRenderCapsa();
+    };
+
+    function triggerCapsaBotIfNeeded() {
+      if (capsaBotTimer) clearTimeout(capsaBotTimer);
+      if (!capsaState || capsaState.finished || capsaState.turnSeat === -1) return;
+      const bot = capsaState.players[capsaState.turnSeat];
+      if (!bot || !bot.isBot) return;
+      if (capsaState.mode === 'online' && !onlineLobbyState.isHost) return;
+
+      const wait = AppStore.settings.animSpeed === 'fast' ? 450 : 880;
+      capsaBotTimer = setTimeout(() => {
+        if (!capsaState || capsaState.finished) return;
+        const p = capsaState.players[capsaState.turnSeat];
+        if (!p || !p.isBot) return;
+
+        const validMoves = findValidCapsaMoves(p.hand, capsaState.tableCombo, capsaState.mustHave3D);
+        if (validMoves.length === 0) {
+          executeCapsaPass(p.seat);
+          return;
+        }
+        // Lead with multi-card combos when free control; otherwise play lowest winning combo
+        let pick = validMoves[0];
+        if (!capsaState.tableCombo) {
+          const five = validMoves.filter(m => m.count === 5);
+          const trip = validMoves.filter(m => m.count === 3);
+          const pair = validMoves.filter(m => m.count === 2);
+          if (five.length > 0) pick = five[0];
+          else if (trip.length > 0) pick = trip[0];
+          else if (pair.length > 0) pick = pair[0];
+        }
+        executeCapsaPlay(p.seat, pick);
+      }, wait);
+    }
+
+    function renderCapsaTable() {
+      if (!capsaState) return;
+      document.getElementById('table-game-title').textContent = 'CAPSA BANTING (BIG TWO)';
+      document.getElementById('table-mode-tag').textContent = capsaState.mode === 'online'
+        ? `ONLINE • ${onlineLobbyState.roomCode}`
+        : capsaState.mode.toUpperCase();
+      document.getElementById('table-round-sub').textContent = capsaState.mustHave3D
+        ? `Ronde #${capsaState.roundNumber} • Wajib 3♦`
+        : `Ronde #${capsaState.roundNumber} • ${capsaState.passStreak}/3 Pass`;
+
+      document.getElementById('table-center-label').textContent = capsaState.tableCombo
+        ? `${capsaState.players[capsaState.lastPlayedSeat]?.name || 'Meja'}:`
+        : 'Status Meja:';
+      document.getElementById('table-center-value').textContent = capsaState.tableCombo
+        ? capsaState.tableCombo.label
+        : 'KONTROL BEBAS';
+      document.getElementById('table-status-banner').textContent = capsaState.statusText;
+
+      // Center Played Cards
+      const centerCards = document.getElementById('table-center-cards');
+      if (capsaState.tableCombo) {
+        centerCards.innerHTML = capsaState.tableCombo.cards
+          .map(c => renderCardElement(c, true, CAPSA_RANK_TEXT, 'w-11 h-16 sm:w-14 sm:h-20', 'anim-slam'))
+          .join('');
+      } else {
+        centerCards.innerHTML = `<div class="px-4 py-3 rounded-xl border border-dashed border-gold-500/35 bg-obsidian-950/35 text-xs text-emerald-100/80 text-center">Keluarkan Single, Pair, Triple, atau Kombinasi 5 Kartu</div>`;
+      }
+
+      // 4 Seats
+      for (let i = 0; i < 4; i++) {
+        const pod = document.getElementById(`seat-pod-${i}`);
+        const p = capsaState.players[i];
+        const isTurn = !capsaState.finished && capsaState.turnSeat === i;
+        pod.innerHTML = `
+          <div class="flex flex-col items-center">
+            <div class="bg-obsidian-900/95 border ${isTurn ? 'border-gold-400 turn-glow' : 'border-gold-500/35'} rounded-xl px-2.5 py-1.5 min-w-[116px] sm:min-w-[144px] shadow-xl">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 sm:w-8 sm:h-8 shrink-0">${getAvatarMarkup(p.avatar)}</div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-[11px] sm:text-xs font-bold text-white truncate max-w-[82px]">${escapeHTML(p.name)}</div>
+                  <div class="flex items-center justify-between gap-1.5 mt-0.5">
+                    <span class="font-mono text-[10px] font-bold text-gold-300">${p.chips.toLocaleString('id-ID')}</span>
+                    <span class="px-1.5 py-0.2 rounded bg-emerald-950 border border-emerald-500/40 font-mono text-[10px] font-black text-emerald-300">${p.hand.length} Kartu</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-1 min-h-[18px]">
+              ${p.statusBadge ? `<span class="px-2 py-0.5 rounded-full bg-obsidian-950 border border-gold-500/30 text-gold-300 font-bold text-[9px] uppercase">${escapeHTML(p.statusBadge)}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // Privacy Overlay
+      const privEl = document.getElementById('local-privacy-overlay');
+      if (capsaState.mode === 'local' && !capsaState.finished && !capsaPrivacyUnlocked && capsaState.turnSeat !== -1) {
+        document.getElementById('privacy-next-player-name').textContent = capsaState.players[capsaState.turnSeat].name;
+        privEl.classList.remove('hidden');
+      } else {
+        privEl.classList.add('hidden');
+      }
+
+      // Controls Panel
+      document.getElementById('controls-texas-panel').classList.add('hidden');
+      document.getElementById('controls-capsa-panel').classList.remove('hidden');
+
+      const viewerSeat = getCapsaMyViewerSeat();
+      const viewerP = capsaState.players[viewerSeat];
+      const myTurn = !capsaState.finished && capsaState.turnSeat === viewerSeat && !viewerP.isBot &&
+        (capsaState.mode !== 'local' || capsaPrivacyUnlocked);
+
+      const fanEl = document.getElementById('capsa-hand-fan');
+      if (capsaState.mode === 'local' && !capsaPrivacyUnlocked) {
+        fanEl.innerHTML = `<div class="text-xs text-gray-400 py-6">Kartu tersembunyi sampai tombol "Lihat Kartu Saya" ditekan.</div>`;
+      } else {
+        const overlap = viewerP.hand.length > 9 ? '-ml-4 sm:-ml-3 first:ml-0' : '-ml-2 sm:-ml-1.5 first:ml-0';
+        fanEl.innerHTML = viewerP.hand.map(c => {
+          const lifted = capsaPickedIds.has(c.id) ? 'capsa-lifted' : '';
+          const clickAttr = myTurn ? `onclick="toggleCapsaCardLift('${c.id}')"` : '';
+          return renderCardElement(c, true, CAPSA_RANK_TEXT, 'w-11 h-16 sm:w-14 sm:h-20', `capsa-selectable ${overlap} ${lifted}`, clickAttr);
+        }).join('');
+      }
+
+      const selectedCards = viewerP.hand.filter(c => capsaPickedIds.has(c.id));
+      const combo = evaluateCapsaCombo(selectedCards);
+      const beats = combo && doesCapsaComboBeatTable(combo, capsaState.tableCombo, capsaState.mustHave3D);
+
+      const dotEl = document.getElementById('capsa-validator-dot');
+      const txtEl = document.getElementById('capsa-validator-text');
+      const playB = document.getElementById('btn-cp-play');
+      const passB = document.getElementById('btn-cp-pass');
+      const resetB = document.getElementById('btn-cp-reset');
+
+      if (!myTurn) {
+        dotEl.className = 'w-2.5 h-2.5 rounded-full bg-gray-500 shrink-0';
+        txtEl.textContent = capsaState.finished ? 'Ronde selesai!' : `Menunggu giliran ${capsaState.players[capsaState.turnSeat]?.name || ''}...`;
+        playB.disabled = true;
+        passB.disabled = true;
+        resetB.disabled = true;
+        return;
+      }
+
+      resetB.disabled = selectedCards.length === 0;
+      passB.disabled = !capsaState.tableCombo || capsaState.mustHave3D;
+
+      if (selectedCards.length === 0) {
+        dotEl.className = 'w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse shrink-0';
+        txtEl.textContent = capsaState.mustHave3D
+          ? 'Pilih kombinasi pembuka yang menyertakan 3♦'
+          : capsaState.tableCombo
+            ? `Kalahkan ${capsaState.tableCombo.label} atau klik Pass`
+            : 'Kontrol Bebas: Pilih Single, Pair, Triple, atau 5 Kartu';
+        playB.disabled = true;
+      } else if (!combo) {
+        dotEl.className = 'w-2.5 h-2.5 rounded-full bg-red-500 shrink-0';
+        txtEl.textContent = `${selectedCards.length} kartu dipilih — Belum membentuk kombinasi valid`;
+        playB.disabled = true;
+      } else if (!beats) {
+        dotEl.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+        txtEl.textContent = capsaState.mustHave3D
+          ? `${combo.label} — Wajib menyertakan kartu 3♦!`
+          : `${combo.label} — Belum mengalahkan ${capsaState.tableCombo.label}`;
+        playB.disabled = true;
+      } else {
+        dotEl.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+        txtEl.textContent = `Kombinasi Valid: ${combo.label} — Siap Dimainkan!`;
+        playB.disabled = false;
+      }
+    }
+
+    window.unlockLocalPrivacyCurtain = function() {
+      if (activeTableEngine === 'texas') {
+        texasPrivacyUnlocked = true;
+        renderTexasTable();
+      } else if (activeTableEngine === 'capsa') {
+        capsaPrivacyUnlocked = true;
+        renderCapsaTable();
+      }
+      SoundFX.cardFlip();
+    };
+
+    /* =======================================================================
+     * 8. MODALS, EXIT HANDLING & TOAST NOTIFICATIONS
+     * ======================================================================= */
+    window.openRulesModal = function(tab = 'texas') {
+      switchRulesModalTab(tab);
+      document.getElementById('modal-rules').classList.remove('hidden');
+    };
+
+    window.switchRulesModalTab = function(tab) {
+      const txB = document.getElementById('rules-tab-btn-texas');
+      const cpB = document.getElementById('rules-tab-btn-capsa');
+      const txBody = document.getElementById('rules-body-texas');
+      const cpBody = document.getElementById('rules-body-capsa');
+
+      if (tab === 'capsa') {
+        cpB.className = 'py-2 rounded-lg bg-gold-500/20 border border-gold-400 text-gold-300 font-bold text-xs uppercase';
+        txB.className = 'py-2 rounded-lg bg-obsidian-950 border border-gold-500/25 text-gray-400 font-bold text-xs uppercase';
+        cpBody.classList.remove('hidden');
+        txBody.classList.add('hidden');
+      } else {
+        txB.className = 'py-2 rounded-lg bg-gold-500/20 border border-gold-400 text-gold-300 font-bold text-xs uppercase';
+        cpB.className = 'py-2 rounded-lg bg-obsidian-950 border border-gold-500/25 text-gray-400 font-bold text-xs uppercase';
+        txBody.classList.remove('hidden');
+        cpBody.classList.add('hidden');
+      }
+    };
+
+    let pendingConfirmHandler = null;
+    function openConfirmDialog(title, desc, cb) {
+      document.getElementById('confirm-dialog-title').textContent = title;
+      document.getElementById('confirm-dialog-desc').textContent = desc;
+      pendingConfirmHandler = cb;
+      document.getElementById('modal-confirm-dialog').classList.remove('hidden');
+    }
+
+    window.resolveConfirmDialog = function(answer) {
+      document.getElementById('modal-confirm-dialog').classList.add('hidden');
+      if (pendingConfirmHandler) {
+        const fn = pendingConfirmHandler;
+        pendingConfirmHandler = null;
+        fn(answer);
+      }
+    };
+
+    window.promptLeaveTable = function() {
+      openConfirmDialog('Keluar dari Meja?', 'Permainan aktif saat ini akan diakhiri dan Anda kembali ke halaman utama.', ok => {
+        if (!ok) return;
+        exitTableToHome();
+      });
+    };
+
+    window.exitTableToHome = function() {
+      document.getElementById('modal-capsa-result').classList.add('hidden');
+      if (texasBotTimer) clearTimeout(texasBotTimer);
+      if (capsaBotTimer) clearTimeout(capsaBotTimer);
+      texasState = null;
+      capsaState = null;
+      activeTableEngine = null;
+      onlineLobbyState = { roomCode: null, isHost: false, mySeat: 0, room: null };
+      showActiveTableNav(false);
+      navigate('home');
+    };
+
+    function showToast(msg, type = 'info') {
+      const stack = document.getElementById('toast-stack');
+      const el = document.createElement('div');
+      const style = type === 'error'
+        ? 'border-red-500/70 text-red-200'
+        : type === 'success'
+          ? 'border-gold-400 text-gold-300'
+          : 'border-emerald-500/50 text-ivory-100';
+
+      el.className = `px-4 py-2.5 rounded-xl bg-obsidian-900/95 border ${style} shadow-2xl text-xs sm:text-sm font-semibold text-center backdrop-blur-md transition-all duration-300`;
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 280);
+      }, 2700);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStore();
+      refreshGlobalUI();
+      refreshSettingsUI();
+      chooseGameVariant('texas');
+    });
+  </script>
+</body>
+</html>
